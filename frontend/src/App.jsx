@@ -2,12 +2,17 @@ import { Routes, Route, Navigate, NavLink, Outlet, useNavigate } from 'react-rou
 import Login from './pages/Login.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Miembros from './pages/Miembros.jsx';
+import Productos from './pages/Productos.jsx';
+import Vender from './pages/Vender.jsx';
+import Caja from './pages/Caja.jsx';
 import Planes from './pages/Planes.jsx';
 
 function Layout() {
   const nav = useNavigate();
   if (!localStorage.getItem('token')) return <Navigate to="/login" replace />;
   const usuario = JSON.parse(localStorage.getItem('usuario') || '{}');
+  const veCaja = usuario.rol === 'administrador' || usuario.rol === 'auditor';
+  const vende = usuario.rol !== 'auditor';
 
   function salir() {
     localStorage.clear();
@@ -15,29 +20,25 @@ function Layout() {
   }
 
   return (
-    <div className="app-shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <span className="brand-dot" />
-          <span>GymSaaS</span>
-        </div>
+    <>
+      <header className="topbar">
+        <strong>GymSaaS</strong>
         <nav>
           <NavLink to="/" end>Dashboard</NavLink>
           <NavLink to="/miembros">Miembros</NavLink>
+          <NavLink to="/productos">Productos</NavLink>
           <NavLink to="/planes">Planes</NavLink>
+          {vende && <NavLink to="/vender">Vender</NavLink>}
+          {veCaja && <NavLink to="/caja">Caja</NavLink>}
         </nav>
-        <div className="sidebar-footer">
-          <div className="user-info">
-            <span className="user-name">{usuario.nombre}</span>
-            <span className="user-role">{usuario.rol}</span>
-          </div>
-          <button className="btn-logout" onClick={salir}>Cerrar sesión</button>
-        </div>
-      </aside>
+        <span className="spacer" />
+        <span className="muted">{usuario.nombre} ({usuario.rol})</span>
+        <button className="link" onClick={salir}>Salir</button>
+      </header>
       <main className="container">
         <Outlet />
       </main>
-    </div>
+    </>
   );
 }
 
@@ -48,7 +49,10 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/miembros" element={<Miembros />} />
+        <Route path="/productos" element={<Productos />} />
         <Route path="/planes" element={<Planes />} />
+        <Route path="/vender" element={<Vender />} />
+        <Route path="/caja" element={<Caja />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
