@@ -82,6 +82,68 @@ function GraficaEstados({ conteos }) {
   );
 }
 
+function GraficaIngresos() {
+  const [rep, setRep] = useState(null);
+  useEffect(() => {
+    api('/reportes/ingresos').then(setRep).catch(() => {});
+  }, []);
+  if (!rep) return null;
+
+  const serie = rep.serie;
+  const max = Math.max(...serie.map((d) => d.total), 1);
+  const ancho = 720;
+  const alto = 190;
+  const margen = { arriba: 14, abajo: 26, izq: 8, der: 8 };
+  const utilAncho = ancho - margen.izq - margen.der;
+  const utilAlto = alto - margen.arriba - margen.abajo;
+  const paso = utilAncho / Math.max(serie.length, 1);
+  const anchoBarra = Math.min(paso * 0.62, 26);
+
+  return (
+    <section className="card">
+      <h3>Ingresos del mes: {pesos(rep.totales.total)}</h3>
+      <p className="muted grafica-leyenda">
+        <span className="punto" style={{ background: '#0b6bcb' }} /> Membresías{' '}
+        {pesos(rep.totales.membresias)} ·{' '}
+        <span className="punto" style={{ background: '#22a55b' }} /> Productos{' '}
+        {pesos(rep.totales.productos)}
+      </p>
+      {rep.totales.total === 0 ? (
+        <EstadoVacio titulo="Aún sin ventas este mes" texto="Cuando registres renovaciones o ventas, aquí verás la gráfica." />
+      ) : (
+        <svg viewBox={`0 0 ${ancho} ${alto}`} className="grafica-svg" role="img"
+             aria-label="Gráfica de ingresos diarios del mes">
+          {serie.map((d, i) => {
+            const x = margen.izq + i * paso + (paso - anchoBarra) / 2;
+            const hMemb = (d.membresias / max) * utilAlto;
+            const hProd = (d.productos / max) * utilAlto;
+            const base = margen.arriba + utilAlto;
+            const dia = new Date(`${String(d.fecha).slice(0, 10)}T12:00:00`).getDate();
+            return (
+              <g key={d.fecha}>
+                <title>{`Día ${dia}: ${pesos(d.total)} (membresías ${pesos(d.membresias)}, productos ${pesos(d.productos)})`}</title>
+                {d.membresias > 0 && (
+                  <rect x={x} y={base - hMemb} width={anchoBarra} height={hMemb} rx="3" fill="#0b6bcb" />
+                )}
+                {d.productos > 0 && (
+                  <rect x={x} y={base - hMemb - hProd} width={anchoBarra} height={hProd} rx="3" fill="#22a55b" />
+                )}
+                {(dia === 1 || dia % 5 === 0) && (
+                  <text x={x + anchoBarra / 2} y={alto - 8} textAnchor="middle" className="grafica-eje">
+                    {dia}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+          <line x1={margen.izq} y1={margen.arriba + utilAlto}
+                x2={ancho - margen.der} y2={margen.arriba + utilAlto} stroke="#dde3ea" />
+        </svg>
+      )}
+    </section>
+  );
+}
+
 export default function Dashboard() {
   const [d, setD] = useState(null);
   const [error, setError] = useState('');
@@ -118,6 +180,7 @@ export default function Dashboard() {
         <Link to="/caja"><button type="button" className="secondary">Ver caja</button></Link>
       </div>
 
+      <GraficaIngresos />
       <GraficaEstados conteos={c} />
       <Tabla
         titulo="Por vencer esta semana"

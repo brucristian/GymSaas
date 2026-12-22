@@ -10,6 +10,7 @@ import { Router } from 'express';
 import crypto from 'node:crypto';
 import { z } from 'zod';
 import { pool } from '../db/pool.js';
+import { registrarAuditoria } from '../utils/auditoria.js';
 
 const router = Router();
 
@@ -73,6 +74,10 @@ router.post('/gimnasios/:id/activar', async (req, res, next) => {
       [id, meses, plan_suscripcion || null]
     );
     if (!rows[0]) return res.status(404).json({ error: 'Gimnasio no encontrado' });
+    await registrarAuditoria({
+      gimnasio_id: id, accion: 'suscripcion_activada', entidad: 'gimnasio', entidad_id: id,
+      detalle: { meses, fecha_vencimiento_suscripcion: rows[0].fecha_vencimiento_suscripcion },
+    });
     res.json(rows[0]);
   } catch (err) {
     next(err);
@@ -95,6 +100,10 @@ router.patch('/gimnasios/:id/estado', async (req, res, next) => {
       [id, parsed.data.estado_suscripcion]
     );
     if (!rows[0]) return res.status(404).json({ error: 'Gimnasio no encontrado' });
+    await registrarAuditoria({
+      gimnasio_id: id, accion: 'suscripcion_estado', entidad: 'gimnasio', entidad_id: id,
+      detalle: { estado_suscripcion: parsed.data.estado_suscripcion },
+    });
     res.json(rows[0]);
   } catch (err) {
     next(err);

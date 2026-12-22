@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { pool } from '../db/pool.js';
 import { requireAuth, requireRol } from '../middleware/auth.js';
+import { registrarAuditoria } from '../utils/auditoria.js';
 
 const router = Router();
 
@@ -71,6 +72,11 @@ router.post('/:id/renovar', requireAuth, requireRol('administrador', 'trabajador
     );
 
     await client.query('COMMIT');
+    await registrarAuditoria({
+      gimnasio_id: gym, usuario_id: req.user.id,
+      accion: 'membresia_renovada', entidad: 'miembro', entidad_id: id,
+      detalle: { total: Number(precio), metodo_pago: d.metodo_pago, fecha_fin: ms.rows[0].fecha_fin },
+    });
     res.status(201).json({ membresia: ms.rows[0], venta: venta.rows[0] });
   } catch (e) {
     await client.query('ROLLBACK');

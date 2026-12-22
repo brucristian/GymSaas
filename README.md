@@ -41,18 +41,35 @@ recepción puede usar sin capacitación complicada.
   prellenado listo para enviar.
 - **Usuarios del gimnasio**: el administrador crea y desactiva cuentas de
   recepción y auditoría.
+- **Página de precios pública** (`/precios`): plan único de $70.000 COP/mes,
+  prueba gratis de 14 días y preguntas frecuentes para dueños interesados.
+- **Gráficas de ingresos**: el dashboard muestra los ingresos del mes por
+  día, separando membresías y productos (`GET /reportes/ingresos`,
+  también por semana con `?periodo=semana`).
+- **Auditoría**: registro de quién creó/editó miembros, renovó, vendió o
+  activó la suscripción, visible para administrador y auditor.
+- **Instalable como app (PWA)**: desde el navegador del celular se puede
+  instalar en la pantalla de inicio, con icono propio.
 
 ## Pantallas (para mostrar a un dueño de gimnasio)
 
-1. **Login** — acceso seguro con correo y contraseña.
-2. **Dashboard** — activos / por vencer / vencidos y próximos vencimientos.
-3. **Miembros** — lista con estados y búsqueda rápida.
-4. **Planes** — precios y duraciones editables por el administrador.
-5. **Productos** — inventario con alertas de stock bajo.
-6. **Vender** — punto de venta de productos.
-7. **Caja** — cuánto entró hoy y por qué método de pago.
+### Acceso y precios
+![Pantalla de acceso con presentación del producto](docs/capturas/login.png)
+![Página pública de precios](docs/capturas/precios.png)
 
-<!-- TODO: agregar capturas de pantalla en docs/capturas/ y enlazarlas aquí. -->
+### Dashboard con gráfica de ingresos del mes
+![Dashboard: miembros activos, por vencer, vencidos e ingresos](docs/capturas/dashboard.png)
+
+### Miembros y vencimientos por WhatsApp
+![Lista de miembros con estados](docs/capturas/miembros.png)
+![Vencimientos con botón de WhatsApp](docs/capturas/vencimientos.png)
+
+### Suscripción del gimnasio
+![Estado de la suscripción y cómo pagar](docs/capturas/suscripcion.png)
+
+Además: **Planes** (precios editables), **Productos** e inventario,
+**Vender** (punto de venta), **Caja** diaria, **Usuarios** con roles y
+**Auditoría** de cambios.
 
 ## Demo en un comando
 
@@ -108,6 +125,33 @@ cd backend
 node src/db/crear-admin.js "Tu Nombre" tu@correo.com tu_clave
 ```
 
+## Pruebas automáticas
+
+```bash
+cd backend
+npm test
+```
+
+Suite de integración con `node:test` (sin dependencias nuevas) que levanta
+la API contra un **esquema temporal** de PostgreSQL, creado y borrado en la
+misma corrida: no toca los datos reales ni el demo. Cubre registro con
+prueba gratis, login, creación de miembros y renovación, reporte de
+ingresos, auditoría, aislamiento entre gimnasios, bloqueo 402 por
+suscripción vencida, activación superadmin y recuperación de contraseña.
+
+## Copias de seguridad
+
+```bash
+./scripts/respaldo.sh   # usa DATABASE_URL de backend/.env
+```
+
+Crea un respaldo comprimido con `pg_dump` en `respaldos/` (conserva los 14
+más recientes) y documenta cómo restaurar con `pg_restore`. En Render, los
+planes pagos de PostgreSQL incluyen backups automáticos diarios; el plan
+gratuito no, así que mientras tanto conviene correr el script con la
+*External Database URL* de Render al menos una vez por semana y guardar el
+archivo fuera del servidor.
+
 ## Stack técnico
 
 - **Frontend:** React + Vite, React Router.
@@ -122,14 +166,19 @@ node src/db/crear-admin.js "Tu Nombre" tu@correo.com tu_clave
 ```
 gymsaas/
 ├── demo.sh               # levanta el demo completo
+├── scripts/respaldo.sh   # copia de seguridad con pg_dump
+├── docs/capturas/        # capturas de pantalla de esta guía
 ├── backend/
 │   ├── sql/              # schema.sql y seed_demo.sql (miembros demo)
+│   ├── test/             # pruebas de integración (node:test)
 │   └── src/
-│       ├── db/           # pool de PostgreSQL, crear-admin, seed-demo
-│       ├── middleware/   # autenticación y roles
-│       └── routes/       # auth, miembros, planes, productos, ventas, caja
+│       ├── db/           # pool, migraciones idempotentes, seed-demo
+│       ├── middleware/   # autenticación, roles y suscripción
+│       ├── routes/       # auth, miembros, ventas, reportes, auditoría…
+│       └── utils/        # correo de recuperación y auditoría
 └── frontend/
-    └── src/pages/        # Login, Dashboard, Miembros, Planes, Productos, Vender, Caja
+    ├── public/           # manifest PWA, service worker e iconos
+    └── src/pages/        # Login, Precios, Dashboard, Miembros, Auditoría…
 ```
 
 ## Suscripción (modelo de negocio)
@@ -215,10 +264,11 @@ node src/db/activar-suscripcion.js 3 3                    # id del gimnasio, mes
 ## Estado y próximos pasos
 
 SaaS multi-gimnasio con registro en línea, prueba gratis de 14 días,
-suscripción mensual con activación manual, avisos de vencimiento por
-WhatsApp y despliegue en Render (backend) + Vercel (frontend).
-En el camino: pasarela de pago automática (Wompi/ePayco), reportes de
-ingresos por periodo y capturas de pantalla para esta guía.
+suscripción mensual con activación manual, página de precios, gráficas de
+ingresos, auditoría de cambios, PWA instalable, pruebas automáticas y
+despliegue en Render (backend) + Vercel (frontend).
+En el camino: pasarela de pago automática (Wompi/ePayco, requiere cuenta y
+llaves del comercio) y correos automáticos con SMTP configurado.
 
 ## Autor
 

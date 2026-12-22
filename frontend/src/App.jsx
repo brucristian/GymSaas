@@ -14,6 +14,8 @@ import Planes from './pages/Planes.jsx';
 import Vencimientos from './pages/Vencimientos.jsx';
 import Usuarios from './pages/Usuarios.jsx';
 import Suscripcion from './pages/Suscripcion.jsx';
+import Precios from './pages/Precios.jsx';
+import Auditoria from './pages/Auditoria.jsx';
 
 function BannerSuscripcion() {
   const [s, setS] = useState(null);
@@ -70,6 +72,7 @@ function Layout() {
           {veCaja && <NavLink to="/caja">Caja</NavLink>}
           {esAdmin && <NavLink to="/usuarios">Usuarios</NavLink>}
           {esAdmin && <NavLink to="/suscripcion">Suscripción</NavLink>}
+          {veCaja && <NavLink to="/auditoria">Auditoría</NavLink>}
         </nav>
         <span className="spacer" />
         <span className="muted">{usuario.nombre} ({usuario.rol})</span>
@@ -90,6 +93,7 @@ export default function App() {
       <Route path="/registro" element={<Registro />} />
       <Route path="/recuperar" element={<Recuperar />} />
       <Route path="/restablecer" element={<Restablecer />} />
+      <Route path="/precios" element={<Precios />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/miembros" element={<Miembros />} />
@@ -100,6 +104,7 @@ export default function App() {
         <Route path="/caja" element={<Caja />} />
         <Route path="/usuarios" element={<Usuarios />} />
         <Route path="/suscripcion" element={<Suscripcion />} />
+        <Route path="/auditoria" element={<Auditoria />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

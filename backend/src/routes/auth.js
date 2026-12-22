@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { pool } from '../db/pool.js';
 import { requireAuth } from '../middleware/auth.js';
 import { enviarCorreoRecuperacion } from '../utils/correo.js';
+import { registrarAuditoria } from '../utils/auditoria.js';
 
 const router = Router();
 
@@ -111,6 +112,11 @@ router.post('/registro', async (req, res, next) => {
     }
 
     await client.query('COMMIT');
+    await registrarAuditoria({
+      gimnasio_id: gimnasio.id, usuario_id: usuario.id,
+      accion: 'gimnasio_registrado', entidad: 'gimnasio', entidad_id: gimnasio.id,
+      detalle: { nombre: nombre_gimnasio, dias_prueba: DIAS_PRUEBA_GRATIS },
+    });
     res.status(201).json({
       token: firmarToken(usuario),
       usuario: { id: usuario.id, nombre: usuario.nombre, rol: usuario.rol },

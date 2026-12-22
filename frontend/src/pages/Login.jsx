@@ -43,7 +43,8 @@ export default function Login() {
         </p>
         <p className="muted">
           ¿Tu gimnasio aún no usa GymSaaS?{' '}
-          <Link to="/registro">Regístralo gratis por 14 días</Link>
+          <Link to="/registro">Regístralo gratis por 14 días</Link> ·{' '}
+          <Link to="/precios">Ver precios</Link>
         </p>
       </form>
     </AuthLayout>

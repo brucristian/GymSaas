@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { pool } from '../db/pool.js';
 import { requireAuth, requireRol } from '../middleware/auth.js';
+import { registrarAuditoria } from '../utils/auditoria.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -76,6 +77,11 @@ router.post('/', puedeEscribir, async (req, res) => {
        VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
       [req.user.gimnasio_id, d.nombre, d.apellido, vacioANull(d.email), vacioANull(d.telefono), vacioANull(d.fecha_nacimiento)]
     );
+    await registrarAuditoria({
+      gimnasio_id: req.user.gimnasio_id, usuario_id: req.user.id,
+      accion: 'miembro_creado', entidad: 'miembro', entidad_id: rows[0].id,
+      detalle: { nombre: `${d.nombre} ${d.apellido}` },
+    });
     res.status(201).json(rows[0]);
   } catch (e) {
     if (e.code === '23505') return res.status(409).json({ error: 'Ya existe un miembro con ese email' });
@@ -98,6 +104,11 @@ router.put('/:id', puedeEscribir, async (req, res) => {
       [d.nombre, d.apellido, vacioANull(d.email), vacioANull(d.telefono), vacioANull(d.fecha_nacimiento), id, req.user.gimnasio_id]
     );
     if (!rows[0]) return res.status(404).json({ error: 'Miembro no encontrado' });
+    await registrarAuditoria({
+      gimnasio_id: req.user.gimnasio_id, usuario_id: req.user.id,
+      accion: 'miembro_editado', entidad: 'miembro', entidad_id: rows[0].id,
+      detalle: { nombre: `${d.nombre} ${d.apellido}` },
+    });
     res.json(rows[0]);
   } catch (e) {
     if (e.code === '23505') return res.status(409).json({ error: 'Ya existe un miembro con ese email' });

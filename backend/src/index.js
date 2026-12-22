@@ -15,6 +15,8 @@ import ventasRoutes from './routes/ventas.js';
 import usuariosRoutes from './routes/usuarios.js';
 import vencimientosRoutes from './routes/vencimientos.js';
 import adminRoutes from './routes/admin.js';
+import reportesRoutes from './routes/reportes.js';
+import auditoriaRoutes from './routes/auditoria.js';
 
 const app = express();
 
@@ -48,6 +50,8 @@ app.use('/productos', protegido, productosRoutes);
 app.use('/ventas', protegido, ventasRoutes);
 app.use('/usuarios', protegido, usuariosRoutes);
 app.use('/vencimientos', protegido, vencimientosRoutes);
+app.use('/reportes', protegido, reportesRoutes);
+app.use('/auditoria', protegido, auditoriaRoutes);
 
 // errores inesperados: responder en vez de dejar la petición colgada
 app.use((err, req, res, next) => {

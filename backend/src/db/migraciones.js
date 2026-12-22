@@ -20,5 +20,19 @@ export async function ejecutarMigraciones() {
        SET estado_suscripcion = 'activa',
            fecha_vencimiento_suscripcion = now() + interval '30 days'
      WHERE fecha_vencimiento_suscripcion IS NULL;
+
+    -- Auditoría: quién hizo qué en cada gimnasio
+    CREATE TABLE IF NOT EXISTS auditoria (
+      id serial PRIMARY KEY,
+      gimnasio_id int NOT NULL REFERENCES gimnasios(id),
+      usuario_id int REFERENCES usuarios(id),
+      accion varchar NOT NULL,
+      entidad varchar,
+      entidad_id int,
+      detalle jsonb,
+      fecha timestamptz NOT NULL DEFAULT now()
+    );
+    CREATE INDEX IF NOT EXISTS idx_auditoria_gimnasio_fecha
+      ON auditoria (gimnasio_id, fecha DESC);
   `);
 }

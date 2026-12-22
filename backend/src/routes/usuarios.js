@@ -5,6 +5,7 @@ import bcrypt from 'bcrypt';
 import { z } from 'zod';
 import { pool } from '../db/pool.js';
 import { requireAuth, requireRol } from '../middleware/auth.js';
+import { registrarAuditoria } from '../utils/auditoria.js';
 
 const router = Router();
 router.use(requireAuth, requireRol('administrador'));
@@ -49,6 +50,11 @@ router.post('/', async (req, res, next) => {
        RETURNING id, nombre, email, rol, activo, fecha_creacion`,
       [req.user.gimnasio_id, nombre, email, hash, rol]
     );
+    await registrarAuditoria({
+      gimnasio_id: req.user.gimnasio_id, usuario_id: req.user.id,
+      accion: 'usuario_creado', entidad: 'usuario', entidad_id: rows[0].id,
+      detalle: { nombre, email, rol },
+    });
     res.status(201).json(rows[0]);
   } catch (err) {
     if (err.code === '23505') {
@@ -76,6 +82,12 @@ router.patch('/:id', async (req, res, next) => {
       [parsed.data.activo, id, req.user.gimnasio_id]
     );
     if (!rows[0]) return res.status(404).json({ error: 'Usuario no encontrado' });
+    await registrarAuditoria({
+      gimnasio_id: req.user.gimnasio_id, usuario_id: req.user.id,
+      accion: parsed.data.activo ? 'usuario_activado' : 'usuario_desactivado',
+      entidad: 'usuario', entidad_id: rows[0].id,
+      detalle: { nombre: rows[0].nombre, email: rows[0].email },
+    });
     res.json(rows[0]);
   } catch (err) {
     next(err);

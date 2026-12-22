@@ -1,4 +1,5 @@
 // Pantalla de acceso con presentación del producto para dueños de gimnasios.
+import { Link } from 'react-router-dom';
 export default function AuthLayout({ children }) {
   return (
     <div className="auth-layout">
@@ -18,7 +19,8 @@ export default function AuthLayout({ children }) {
         </ul>
         <p className="auth-precio">
           <strong>Prueba gratis 14 días</strong> · luego $70.000 COP/mes ·
-          pagas por Nequi o transferencia
+          pagas por Nequi o transferencia ·{' '}
+          <Link to="/precios" className="auth-precios-link">Ver precios</Link>
         </p>
       </section>
       <section className="auth-form">{children}</section>
