@@ -1,0 +1,40 @@
+# Despliegue del backend en Render (Blueprint).
+# El frontend va en Vercel (carpeta frontend/, variable VITE_API_URL).
+services:
+  - type: web
+    name: gymsaas-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Las siguientes se configuran en el panel de Render (no van en el repo):
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: SUPERADMIN_KEY
+        sync: false
+      - key: PRECIO_SUSCRIPCION_COP
+        value: "70000"
+      - key: PAGO_NEQUI
+        sync: false
+      - key: PAGO_INSTRUCCIONES
+        sync: false
+      - key: WHATSAPP_SOPORTE
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false

@@ -11,13 +11,22 @@ export async function api(path, { method = 'GET', body } = {}) {
     body: body ? JSON.stringify(body) : undefined,
   });
 
-  if (res.status === 401 && path !== '/auth/login') {
+  if (res.status === 401 && !path.startsWith('/auth/')) {
     localStorage.clear();
     window.location.href = '/login';
     throw new Error('Sesión vencida');
   }
 
   const data = await res.json().catch(() => ({}));
+
+  // Suscripción vencida: llevar al administrador a la pantalla de renovación
+  if (res.status === 402 && data.codigo === 'suscripcion_vencida') {
+    if (window.location.pathname !== '/suscripcion') {
+      window.location.href = '/suscripcion';
+    }
+    throw new Error(data.error || 'Suscripción vencida');
+  }
+
   if (!res.ok) throw new Error(data.error || 'Error en la petición');
   return data;
 }
