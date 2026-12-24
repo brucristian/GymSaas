@@ -39,7 +39,7 @@ export function enlaceWhatsApp(telefono, mensaje) {
 }
 
 // Aparece con animación cuando entra en pantalla (respeta reduced-motion vía CSS).
-export function Reveal({ children, className = '', as: Tag = 'div', delay = 0 }) {
+export function Reveal({ children, className = '', as: Tag = 'div', delay = 0, ...props }) {
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current;
@@ -52,7 +52,7 @@ export function Reveal({ children, className = '', as: Tag = 'div', delay = 0 })
     return () => obs.disconnect();
   }, []);
   return (
-    <Tag ref={ref} className={`reveal ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+    <Tag ref={ref} className={`reveal ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined} {...props}>
       {children}
     </Tag>
   );

@@ -1,9 +1,10 @@
 // Página pública: landing premium + precios. Un solo plan, sin letra pequeña.
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Users, BellRing, RefreshCw, PackageCheck, ShoppingCart, Wallet,
   BarChart3, ShieldCheck, Smartphone, Check, X, ArrowRight, Sparkles,
-  NotebookPen, MessagesSquare, ClipboardList,
+  NotebookPen, MessagesSquare, ClipboardList, TrendingUp, Zap,
 } from 'lucide-react';
 import Logo from '../components/Logo.jsx';
 import { MockPanel } from '../components/AuthLayout.jsx';
@@ -41,6 +42,51 @@ const FAQ = [
   ['¿Sirve para un gimnasio pequeño?', 'Sí, está pensado justo para eso: gimnasios pequeños y medianos que hoy llevan todo en cuaderno o Excel y quieren orden sin pagar un sistema gigante.'],
 ];
 
+
+// Contador animado al entrar en pantalla (respeta reduced-motion).
+function Contador({ valor, formato = (n) => Math.round(n).toLocaleString('es-CO') }) {
+  const ref = useRef(null);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setN(valor); return; }
+    let raf;
+    const obs = new IntersectionObserver((entradas) => {
+      if (!entradas[0].isIntersecting) return;
+      obs.disconnect();
+      const inicio = performance.now();
+      const paso = (t) => {
+        const avance = Math.min((t - inicio) / 1400, 1);
+        setN(valor * (1 - Math.pow(1 - avance, 3)));
+        if (avance < 1) raf = requestAnimationFrame(paso);
+      };
+      raf = requestAnimationFrame(paso);
+    }, { threshold: 0.4 });
+    obs.observe(el);
+    return () => { obs.disconnect(); cancelAnimationFrame(raf); };
+  }, [valor]);
+  return <span ref={ref}>{formato(n)}</span>;
+}
+
+// Tilt 3D suave + brillo que sigue el cursor (solo punteros finos).
+function tiltProps() {
+  return {
+    onMouseMove: (e) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      e.currentTarget.style.transform = `perspective(900px) rotateY(${(x - 0.5) * 9}deg) rotateX(${(0.5 - y) * 9}deg) translateY(-5px)`;
+      e.currentTarget.style.setProperty('--mx', `${x * 100}%`);
+      e.currentTarget.style.setProperty('--my', `${y * 100}%`);
+    },
+    onMouseLeave: (e) => { e.currentTarget.style.transform = ''; },
+  };
+}
+
+const MARQUESINA = ['Miembros al día', 'Avisos por WhatsApp', 'Caja clara', 'Inventario en vivo', 'Renovaciones en un clic', 'Ingresos del mes', 'Roles y auditoría', 'App en tu celular'];
+
 function Cabecera({ etiqueta, titulo, texto }) {
   return (
     <Reveal className="seccion-cabecera">
@@ -70,6 +116,7 @@ export default function Precios() {
         <img className="hero-foto" src="/img/hero-atleta-3d.webp" alt="Atleta 3D levantando una mancuerna" />
         <div className="hero-velo" />
         <div className="hero-contenido">
+          <span className="hero-pildora"><Zap size={15} /> Prueba 14 días · Todo incluido · Sin tarjeta</span>
           <span className="hero-kicker">Software para gimnasios · Cartagena</span>
           <h1><span className="linea linea-1">TU GIMNASIO.</span><span className="linea linea-2">SIN LÍMITES.</span></h1>
           <p className="hero-sub">Miembros, vencimientos, ventas y caja en tiempo real.<br />Hecho para moverte a tu ritmo.</p>
@@ -83,11 +130,26 @@ export default function Precios() {
             <span><Check size={16} />$70.000 COP/mes</span>
           </div>
         </div>
+        <div className="hero-metricas" aria-label="Ejemplo de indicadores del panel">
+          <div className="metrica-flotante m1"><Users size={18} /><div><b>128</b><span>miembros activos</span></div></div>
+          <div className="metrica-flotante m2"><BellRing size={18} /><div><b>12</b><span>vencimientos avisados</span></div></div>
+          <div className="metrica-flotante m3"><Wallet size={18} /><div><b>$485.000</b><span>caja del día · ejemplo</span></div></div>
+        </div>
         <div className="hero-indicadores" aria-hidden="true">
           <span className="activo">01</span><i /><span>02</span><span>03</span>
         </div>
         <div className="hero-diagonal" aria-hidden="true" />
       </section>
+
+      <div className="marquesina" aria-label="Beneficios de GymSaaS">
+        <div className="marquesina-pista">
+          {[0, 1].map((copia) => (
+            <div className="marquesina-grupo" key={copia} aria-hidden={copia === 1}>
+              {MARQUESINA.map((t) => <span key={t}>{t}<i>✦</i></span>)}
+            </div>
+          ))}
+        </div>
+      </div>
 
       <section className="seccion">
         <Cabecera etiqueta="Para quién es" titulo="Hecho para gimnasios que quieren orden"
@@ -105,10 +167,60 @@ export default function Precios() {
           <p>Tu operación completa, ordenada como un entrenamiento bien hecho.<br />Sin cuadernos. Sin cuentas a mano.</p>
         </div>
         <div className="categorias">
-          <Reveal className="categoria"><img src="/img/cat-fuerza.webp" alt="Atleta levantando barra" loading="lazy" /><div><b>MIEMBROS</b><span>Planes y vencimientos al día</span></div></Reveal>
-          <Reveal className="categoria" delay={110}><img src="/img/cat-entrena.webp" alt="Atleta entrenando con mancuernas" loading="lazy" /><div><b>ENTRENAMIENTO</b><span>Renovaciones en un clic</span></div></Reveal>
-          <Reveal className="categoria" delay={220}><img src="/img/cat-recepcion.webp" alt="Recepción de gimnasio con tablet" loading="lazy" /><div><b>VENTAS Y CAJA</b><span>Productos, POS e ingresos claros</span></div></Reveal>
-          <Reveal className="categoria azul" delay={330}><div className="cat-azul"><b>14 DÍAS<br />GRATIS</b><span>Todo incluido, sin tarjeta</span><Link to="/registro" className="btn-pill">EMPEZAR <ArrowRight size={16} /></Link></div></Reveal>
+          <Reveal className="categoria tilt" {...tiltProps()}><img src="/img/cat-fuerza.webp" alt="Atleta levantando barra" loading="lazy" /><div><b>MIEMBROS</b><span>Planes y vencimientos al día</span></div></Reveal>
+          <Reveal className="categoria tilt" delay={110} {...tiltProps()}><img src="/img/cat-entrena.webp" alt="Atleta entrenando con mancuernas" loading="lazy" /><div><b>ENTRENAMIENTO</b><span>Renovaciones en un clic</span></div></Reveal>
+          <Reveal className="categoria tilt" delay={220} {...tiltProps()}><img src="/img/cat-recepcion.webp" alt="Recepción de gimnasio con tablet" loading="lazy" /><div><b>VENTAS Y CAJA</b><span>Productos, POS e ingresos claros</span></div></Reveal>
+          <Reveal className="categoria azul tilt" delay={330} {...tiltProps()}><div className="cat-azul"><b>14 DÍAS<br />GRATIS</b><span>Todo incluido, sin tarjeta</span><Link to="/registro" className="btn-pill">EMPEZAR <ArrowRight size={16} /></Link></div></Reveal>
+        </div>
+      </section>
+
+
+      <section className="seccion producto-seccion">
+        <div className="producto-grid">
+          <Reveal className="producto-texto">
+            <span className="eyebrow"><span className="punto-vivo" />El panel en vivo</span>
+            <h2 className="titulo-sport">TU GIMNASIO,<br />EN UNA PANTALLA</h2>
+            <p>Ingresos, vencimientos y caja actualizándose mientras entrenas a tu gente. Así se ve tu mes, sin cuentas a mano.</p>
+            <ul className="producto-lista">
+              <li><TrendingUp size={18} /> Gráfica de ingresos: membresías vs. productos</li>
+              <li><BellRing size={18} /> Quién vence esta semana, listo para avisar</li>
+              <li><Smartphone size={18} /> El mismo panel en computador y celular</li>
+            </ul>
+            <Link to="/registro" className="btn-pill azul-pill">VERLO CON MI GIMNASIO <ArrowRight size={17} /></Link>
+          </Reveal>
+          <Reveal className="escena-dispositivos" delay={140}>
+            <div className="mock-laptop">
+              <div className="mock-laptop-barra"><i /><i /><i /><span>panel.gymsaas · ejemplo</span></div>
+              <div className="mock-laptop-cuerpo">
+                <div className="mock-laptop-stats">
+                  <div><b>128</b><span>Activos</span></div>
+                  <div><b>12</b><span>Por vencer</span></div>
+                  <div><b>$1.54M</b><span>Ingresos mes</span></div>
+                </div>
+                <svg className="grafica-dibujo" viewBox="0 0 520 190" role="img" aria-label="Gráfica de ejemplo de ingresos del mes en aumento">
+                  <defs>
+                    <linearGradient id="rellenoGrafica" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#0057ff" stopOpacity="0.32" />
+                      <stop offset="100%" stopColor="#0057ff" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  {[40, 85, 130].map((y) => <line key={y} x1="0" y1={y} x2="520" y2={y} className="grafica-guia" />)}
+                  <path className="grafica-area" d="M0,158 C60,150 90,118 140,124 C190,130 220,92 275,96 C330,100 355,58 410,52 C455,47 490,30 520,22 L520,190 L0,190 Z" fill="url(#rellenoGrafica)" />
+                  <path className="grafica-linea" d="M0,158 C60,150 90,118 140,124 C190,130 220,92 275,96 C330,100 355,58 410,52 C455,47 490,30 520,22" fill="none" />
+                  <circle className="grafica-punto" cx="410" cy="52" r="6" />
+                  <circle className="grafica-punto final" cx="516" cy="23" r="7" />
+                </svg>
+                <div className="mock-laptop-pie"><span>Ingresos del mes · datos de ejemplo</span><b><TrendingUp size={15} /> +38%</b></div>
+              </div>
+            </div>
+            <div className="mock-movil" aria-hidden="true">
+              <span className="mock-movil-notch" />
+              <b>Vencen hoy</b>
+              <div className="mock-movil-fila"><span>María G.</span><em>WhatsApp</em></div>
+              <div className="mock-movil-fila"><span>Carlos R.</span><em>WhatsApp</em></div>
+              <div className="mock-movil-fila"><span>Lucía P.</span><em>Renovó ✓</em></div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -137,12 +249,32 @@ export default function Precios() {
         </div>
       </section>
 
+
+      <section className="seccion microsecuencia-seccion">
+        <div className="microsecuencia">
+          {[
+            ['01', 'EL PROBLEMA', 'Cuaderno, Excel y cuentas que no cuadran.', NotebookPen],
+            ['02', 'EL PANEL', 'Miembros y vencimientos en vivo.', BarChart3],
+            ['03', 'WHATSAPP', 'Aviso en un clic antes de que se vayan.', MessagesSquare],
+            ['04', 'RESULTADO', 'Caja clara e ingresos que crecen.', TrendingUp],
+          ].map(([num, rotulo, texto, Icono], i) => (
+            <Reveal key={num} className="micro-paso" delay={i * 160}>
+              <span className="micro-num">{num}</span>
+              <Icono size={26} />
+              <b>{rotulo}</b>
+              <p>{texto}</p>
+              {i < 3 && <ArrowRight className="micro-flecha" size={22} aria-hidden="true" />}
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       <section className="seccion" id="funciones">
         <Cabecera etiqueta="Funciones" titulo="Todo tu gimnasio, en un solo lugar"
           texto="Módulos que trabajan juntos para que siempre sepas quién está al día, qué se vendió y cuánto entró." />
         <div className="funciones">
           {FUNCIONES.map(([Icono, titulo, texto], i) => (
-            <Reveal key={titulo} className="funcion" delay={(i % 3) * 90}>
+            <Reveal key={titulo} className="funcion tilt" delay={(i % 3) * 90} {...tiltProps()}>
               <span className="icono"><Icono size={23} /></span>
               <h3>{titulo}</h3>
               <p>{texto}</p>
@@ -174,10 +306,10 @@ export default function Precios() {
 
       <section className="seccion">
         <div className="cifras">
-          <Reveal className="cifra"><b>14 días</b><span>de prueba gratis, todo incluido</span></Reveal>
-          <Reveal className="cifra" delay={90}><b>$70.000</b><span>COP al mes, un solo plan</span></Reveal>
-          <Reveal className="cifra" delay={180}><b>0</b><span>instalaciones complicadas: va en el navegador</span></Reveal>
-          <Reveal className="cifra" delay={270}><b>3 roles</b><span>administrador, recepción y auditor</span></Reveal>
+          <Reveal className="cifra"><b><Contador valor={14} /> días</b><span>de prueba gratis, todo incluido</span></Reveal>
+          <Reveal className="cifra" delay={90}><b>$<Contador valor={70000} /></b><span>COP al mes, un solo plan</span></Reveal>
+          <Reveal className="cifra" delay={180}><b><Contador valor={0} /></b><span>instalaciones complicadas: va en el navegador</span></Reveal>
+          <Reveal className="cifra" delay={270}><b><Contador valor={3} /> roles</b><span>administrador, recepción y auditor</span></Reveal>
         </div>
       </section>
 
