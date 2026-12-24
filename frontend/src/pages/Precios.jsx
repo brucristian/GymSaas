@@ -66,26 +66,27 @@ export default function Precios() {
         </nav>
       </header>
 
-      <section className="hero">
-        <Reveal>
-          <span className="eyebrow"><span className="punto-vivo" />Software para gimnasios · Cartagena</span>
-          <h1>Controla tu gimnasio <span className="grad-texto">en tiempo real</span>, sin cuadernos.</h1>
-          <p className="lead">
-            Miembros, membresías, renovaciones, productos, ventas y caja en una
-            sola plataforma. Sabe quién vence, quién pagó y cuánto entró hoy,
-            desde el computador de recepción o desde tu celular.
-          </p>
+      <section className="hero-sport">
+        <img className="hero-foto" src="/img/hero-atleta.webp" alt="Atleta entrenando con cuerda de batalla" />
+        <div className="hero-velo" />
+        <div className="hero-contenido">
+          <span className="hero-kicker">Software para gimnasios · Cartagena</span>
+          <h1><span className="linea linea-1">TU GIMNASIO.</span><span className="linea linea-2">SIN LÍMITES.</span></h1>
+          <p className="hero-sub">Miembros, vencimientos, ventas y caja en tiempo real.<br />Hecho para moverte a tu ritmo.</p>
           <div className="hero-ctas">
-            <Link to="/registro" className="btn btn-grande">Registrar mi gimnasio gratis <ArrowRight size={18} /></Link>
-            <a href="#precio" className="btn secondary btn-grande">Ver el plan</a>
+            <Link to="/registro" className="btn-pill">PROBAR GRATIS <ArrowRight size={18} /></Link>
+            <a href="#precio" className="btn-pill fantasma">VER EL PLAN</a>
           </div>
-          <div className="hero-notas">
-            <span><Check size={16} />14 días gratis, todo incluido</span>
+          <div className="hero-notas claras">
+            <span><Check size={16} />14 días gratis</span>
             <span><Check size={16} />Sin tarjeta</span>
-            <span><Check size={16} />En el navegador, nada que instalar</span>
+            <span><Check size={16} />$70.000 COP/mes</span>
           </div>
-        </Reveal>
-        <Reveal delay={140}><MockPanel /></Reveal>
+        </div>
+        <div className="hero-indicadores" aria-hidden="true">
+          <span className="activo">01</span><i /><span>02</span><span>03</span>
+        </div>
+        <div className="hero-diagonal" aria-hidden="true" />
       </section>
 
       <section className="seccion">
@@ -96,6 +97,19 @@ export default function Precios() {
             <span key={t}>{t}</span>
           ))}
         </Reveal>
+      </section>
+
+      <section className="seccion">
+        <div className="cat-cabecera">
+          <h2 className="titulo-sport">TODO<br />EN MOVIMIENTO</h2>
+          <p>Tu operación completa, ordenada como un entrenamiento bien hecho.<br />Sin cuadernos. Sin cuentas a mano.</p>
+        </div>
+        <div className="categorias">
+          <Reveal className="categoria"><img src="/img/cat-fuerza.webp" alt="Atleta levantando barra" loading="lazy" /><div><b>MIEMBROS</b><span>Planes y vencimientos al día</span></div></Reveal>
+          <Reveal className="categoria" delay={110}><img src="/img/cat-entrena.webp" alt="Atleta entrenando con mancuernas" loading="lazy" /><div><b>ENTRENAMIENTO</b><span>Renovaciones en un clic</span></div></Reveal>
+          <Reveal className="categoria" delay={220}><img src="/img/cat-recepcion.webp" alt="Recepción de gimnasio con tablet" loading="lazy" /><div><b>VENTAS Y CAJA</b><span>Productos, POS e ingresos claros</span></div></Reveal>
+          <Reveal className="categoria azul" delay={330}><div className="cat-azul"><b>14 DÍAS<br />GRATIS</b><span>Todo incluido, sin tarjeta</span><Link to="/registro" className="btn-pill">EMPEZAR <ArrowRight size={16} /></Link></div></Reveal>
+        </div>
       </section>
 
       <section className="seccion">
@@ -203,7 +217,7 @@ export default function Precios() {
 
       <section className="cta-final">
         <Reveal className="cta-final-caja">
-          <MessagesSquare size={34} color="#9a742f" />
+          <MessagesSquare size={34} color="#7cc4ff" />
           <h2>Deja el cuaderno. <span className="grad-texto">Empieza hoy.</span></h2>
           <p>Prueba GymSaaS 14 días con todas las funciones, sin tarjeta. Si te sirve, sigues por $70.000 al mes.</p>
           <Link to="/registro" className="btn btn-grande">Crear mi cuenta gratis <ArrowRight size={18} /></Link>
