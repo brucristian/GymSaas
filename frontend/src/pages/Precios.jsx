@@ -98,73 +98,82 @@ function Cabecera({ etiqueta, titulo, texto }) {
 }
 
 
-// Lata de energizante original en SVG (sin marcas, cero peso de imagen).
-// Viaja, gira y escala con el scroll usando transform (GPU) y rAF con suavizado.
-// Sin librerías: no aumenta la carga. Respeta prefers-reduced-motion.
-function LataEnergizante() {
-  const ref = useRef(null);
+
+// Showcase premium: mancuerna cromada fotorrealista que rota y cambia de
+// ángulo con el progreso del scroll (crossfade + transform, GPU, rAF).
+// Sin librerías. Respeta prefers-reduced-motion (imagen estática).
+const SHOWCASE = [
+  ['/img/mancuerna-premium-1.webp', 'Mancuerna cromada premium flotando sobre fondo negro'],
+  ['/img/mancuerna-premium-2.webp', 'Detalle macro del extremo cromado y el agarre moleteado'],
+  ['/img/mancuerna-premium-3.webp', 'Mancuerna cromada premium sobre superficie reflectante'],
+];
+function ShowcasePremium() {
+  const seccionRef = useRef(null);
+  const imgsRef = useRef([]);
+  const textoRef = useRef(null);
   useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const seccion = seccionRef.current;
+    if (!seccion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0, actual = 0, destino = 0, activo = true;
     const medir = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      destino = max > 0 ? Math.min(scrollY / max, 1) : 0;
+      const r = seccion.getBoundingClientRect();
+      const total = seccion.offsetHeight - innerHeight;
+      destino = total > 0 ? Math.min(Math.max(-r.top / total, 0), 1) : 0;
     };
     const pintar = () => {
-      actual += (destino - actual) * 0.08;
+      actual += (destino - actual) * 0.09;
       const p = actual;
-      // Trayectoria: baja por la derecha, cruza a la izquierda a mitad de página
-      // y vuelve a la derecha al final, girando como si rodara.
-      const x = Math.sin(p * Math.PI * 2) * -38; // vw aprox vía transform
-      const y = p * 62; // vh recorridos
-      const giro = p * 720;
-      const escala = 0.85 + Math.sin(p * Math.PI) * 0.35;
-      el.style.transform = `translate3d(${x}vw, ${y}vh, 0) rotate(${giro}deg) scale(${escala})`;
-      el.style.opacity = p < 0.02 ? String(0.35 + p * 32) : '1';
+      imgsRef.current.forEach((img, i) => {
+        if (!img) return;
+        const centro = i / (SHOWCASE.length - 1);
+        const dist = Math.abs(p - centro);
+        const op = Math.max(0, 1 - dist * 2.4);
+        const giro = (p - centro) * 26;
+        const escala = 0.92 + op * 0.16 + p * 0.05;
+        img.style.opacity = String(op);
+        img.style.transform = `translate3d(0, ${(0.5 - p) * 46}px, 0) rotate(${giro}deg) scale(${escala})`;
+      });
+      if (textoRef.current) {
+        textoRef.current.style.setProperty('--p', p.toFixed(3));
+      }
       if (activo && Math.abs(destino - actual) > 0.0004) raf = requestAnimationFrame(pintar);
       else raf = 0;
     };
     const alScroll = () => { medir(); if (!raf) raf = requestAnimationFrame(pintar); };
-    medir(); pintar();
+    medir(); actual = destino; pintar();
     addEventListener('scroll', alScroll, { passive: true });
     addEventListener('resize', alScroll, { passive: true });
     return () => { activo = false; cancelAnimationFrame(raf); removeEventListener('scroll', alScroll); removeEventListener('resize', alScroll); };
   }, []);
   return (
-    <div className="lata-viajera" ref={ref} aria-hidden="true">
-      <svg viewBox="0 0 120 220" role="presentation">
-        <defs>
-          <linearGradient id="lataCuerpo" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#001a66" /><stop offset="22%" stopColor="#0057ff" />
-            <stop offset="48%" stopColor="#7cc4ff" /><stop offset="72%" stopColor="#0038d6" />
-            <stop offset="100%" stopColor="#00124d" />
-          </linearGradient>
-          <linearGradient id="lataTapa" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#8a93a6" /><stop offset="45%" stopColor="#e8ecf4" /><stop offset="100%" stopColor="#6b7280" />
-          </linearGradient>
-        </defs>
-        <ellipse cx="60" cy="212" rx="34" ry="6" fill="rgba(0,20,80,.28)" />
-        <path d="M28 26 Q28 12 44 9 L76 9 Q92 12 92 26 L95 196 Q95 210 60 210 Q25 210 25 196 Z" fill="url(#lataCuerpo)" />
-        <ellipse cx="60" cy="12" rx="27" ry="6" fill="url(#lataTapa)" />
-        <ellipse cx="60" cy="12" rx="16" ry="3.4" fill="#c7cedd" />
-        <rect x="54" y="8" width="12" height="7" rx="3" fill="#9aa3b5" />
-        <path d="M25 74 L95 52 L95 92 L25 114 Z" fill="#05070d" opacity="0.88" />
-        <path d="M25 122 L95 100 L95 112 L25 134 Z" fill="#7cc4ff" opacity="0.9" />
-        <path d="M66 78 L46 118 L60 118 L52 146 L78 104 L63 104 Z" fill="#ffd60a" stroke="#05070d" strokeWidth="2" strokeLinejoin="round" />
-        <text x="60" y="168" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="17" letterSpacing="2" fill="#ffffff">ENERGÍA</text>
-        <text x="60" y="186" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="8.5" letterSpacing="3" fill="#bfe0ff">GYMSAAS · 0 AZÚCAR</text>
-        <rect x="36" y="30" width="9" height="168" rx="4.5" fill="#ffffff" opacity="0.28" />
-      </svg>
-      <span className="lata-gotas"><i /><i /><i /></span>
-    </div>
+    <section className="showcase-premium" ref={seccionRef} aria-label="GymSaaS, precisión en cada detalle">
+      <div className="showcase-sticky">
+        <div className="showcase-objeto" aria-hidden="true">
+          {SHOWCASE.map(([src, alt], i) => (
+            <img key={src} ref={(el) => { imgsRef.current[i] = el; }} src={src} alt={alt}
+              loading={i === 0 ? 'eager' : 'lazy'} decoding="async"
+              style={i === 0 ? undefined : { opacity: 0 }} />
+          ))}
+        </div>
+        <div className="showcase-texto" ref={textoRef}>
+          <span className="showcase-pildora">Precisión · Control · Prestigio</span>
+          <h2>
+            <span className="showcase-palabra p1">CADA</span>{' '}
+            <span className="showcase-palabra p2">DETALLE</span>{' '}
+            <span className="showcase-palabra p3">CUENTA.</span>
+          </h2>
+          <p>Como una mancuerna bien calibrada, tu gimnasio merece un sistema exacto: cada miembro, cada peso y cada vencimiento en su sitio.</p>
+          <Link to="/registro" className="btn-pill showcase-cta">PROBAR 14 DÍAS GRATIS <ArrowRight size={17} /></Link>
+        </div>
+        <div className="showcase-indicador" aria-hidden="true"><i /></div>
+      </div>
+    </section>
   );
 }
 
 export default function Precios() {
   return (
     <div className="landing">
-      <LataEnergizante />
       <header className="landing-header">
         <Logo />
         <nav>
@@ -288,6 +297,8 @@ export default function Precios() {
           </Reveal>
         </div>
       </section>
+
+      <ShowcasePremium />
 
       <section className="seccion">
         <Cabecera etiqueta="El problema" titulo="El cuaderno no escala con tu gimnasio"

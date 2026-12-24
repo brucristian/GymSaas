@@ -601,16 +601,35 @@ th,td{border-bottom-color:rgba(0,30,120,.1)}tbody tr:hover{background:#f4f7ff}
   .mock-laptop{transform:none}
 }
 
-/* Lata energizante viajera con scroll (SVG, GPU, sin librerías) */
-.lata-viajera{position:fixed;top:9vh;right:2.2vw;width:clamp(64px,7.5vw,104px);z-index:40;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 18px 26px rgba(0,24,90,.35))}
-.lata-viajera svg{width:100%;height:auto;display:block;animation:lataBalanceo 3.2s ease-in-out infinite}
-@keyframes lataBalanceo{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-6px)}}
-.lata-gotas{position:absolute;inset:0;pointer-events:none}
-.lata-gotas i{position:absolute;width:7px;height:7px;border-radius:50%;background:#7cc4ff;opacity:0;animation:gotaSube 2.6s ease-in infinite}
-.lata-gotas i:nth-child(1){left:12%;bottom:18%}
-.lata-gotas i:nth-child(2){left:78%;bottom:30%;animation-delay:.8s;background:#ffd60a}
-.lata-gotas i:nth-child(3){left:52%;bottom:8%;animation-delay:1.6s}
-@keyframes gotaSube{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:.95}100%{opacity:0;transform:translateY(-74px) scale(1.15)}}
-@media (max-width:900px){.lata-viajera{width:52px;right:6px;top:12vh;opacity:.92}}
-@media (max-width:560px){.lata-viajera{display:none}}
-@media (prefers-reduced-motion:reduce){.lata-viajera{display:none}}
+
+/* Showcase premium oscuro: mancuerna cromada fotorrealista ligada al scroll */
+.showcase-premium{position:relative;height:240vh;background:radial-gradient(90% 60% at 50% 68%,#0a1e4d 0%,#04060c 55%,#000 100%);color:#fff}
+.showcase-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.showcase-objeto{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.showcase-objeto img{position:absolute;width:min(88vmin,880px);height:min(88vmin,880px);object-fit:cover;border-radius:50%;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);will-change:transform,opacity}
+.showcase-texto{position:relative;z-index:2;text-align:center;padding:0 22px;max-width:980px;margin-top:-38vh;--p:0}
+.showcase-pildora{display:inline-block;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:7px 16px;font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#bfe0ff;background:rgba(0,10,40,.35);backdrop-filter:blur(6px);opacity:calc(.25 + var(--p)*1.6)}
+.showcase-texto h2{font-family:Anton,Inter,sans-serif;font-weight:400;text-transform:uppercase;line-height:.96;font-size:clamp(52px,10vw,132px);margin:20px 0 16px;text-shadow:0 18px 50px rgba(0,0,0,.65)}
+.showcase-palabra{display:inline-block;will-change:transform,opacity}
+.showcase-palabra.p1{opacity:calc(.15 + var(--p)*2.2);transform:translateY(calc((1 - var(--p)*2.2)*34px))}
+.showcase-palabra.p2{color:#7cc4ff;opacity:calc(-.35 + var(--p)*2.4);transform:translateY(calc((1.35 - var(--p)*2.4)*34px))}
+.showcase-palabra.p3{opacity:calc(-.85 + var(--p)*2.6);transform:translateY(calc((1.85 - var(--p)*2.6)*34px))}
+.showcase-texto p{max-width:560px;margin:0 auto 26px;color:rgba(255,255,255,.82);line-height:1.65;font-size:16.5px;opacity:calc(-.6 + var(--p)*2.4)}
+.showcase-cta{opacity:calc(-1.1 + var(--p)*2.8)}
+.showcase-indicador{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:120px;height:3px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.showcase-indicador i{display:block;height:100%;width:38%;border-radius:99px;background:#7cc4ff;animation:showcaseBarra 2.2s ease-in-out infinite alternate}
+@keyframes showcaseBarra{from{transform:translateX(-30%)}to{transform:translateX(190%)}}
+@media (max-width:760px){
+  .showcase-premium{height:200vh}
+  .showcase-texto{margin-top:-46vh}
+  .showcase-objeto img{width:118vmin;height:118vmin}
+  .showcase-texto p{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){
+  .showcase-premium{height:auto}
+  .showcase-sticky{position:relative;height:auto;min-height:92vh;padding:70px 0}
+  .showcase-objeto img{position:relative;opacity:1!important;transform:none!important}
+  .showcase-objeto img:not(:first-child){display:none}
+  .showcase-palabra,.showcase-texto p,.showcase-cta,.showcase-pildora{opacity:1!important;transform:none!important}
+  .showcase-indicador{display:none}
+}
