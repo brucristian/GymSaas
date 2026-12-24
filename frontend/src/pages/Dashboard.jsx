@@ -103,9 +103,9 @@ function GraficaIngresos() {
     <section className="card">
       <h3>Ingresos del mes: {pesos(rep.totales.total)}</h3>
       <p className="muted grafica-leyenda">
-        <span className="punto" style={{ background: '#0b6bcb' }} /> Membresías{' '}
+        <span className="punto" style={{ background: '#38b6ff' }} /> Membresías{' '}
         {pesos(rep.totales.membresias)} ·{' '}
-        <span className="punto" style={{ background: '#22a55b' }} /> Productos{' '}
+        <span className="punto" style={{ background: '#2ee6a8' }} /> Productos{' '}
         {pesos(rep.totales.productos)}
       </p>
       {rep.totales.total === 0 ? (

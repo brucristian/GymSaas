@@ -16,6 +16,8 @@ import Usuarios from './pages/Usuarios.jsx';
 import Suscripcion from './pages/Suscripcion.jsx';
 import Precios from './pages/Precios.jsx';
 import Auditoria from './pages/Auditoria.jsx';
+import Logo from './components/Logo.jsx';
+import { LayoutDashboard, Users, BellRing, PackageCheck, ClipboardList, ShoppingCart, Wallet, UserCog, CreditCard, ShieldCheck, TriangleAlert, LogOut } from 'lucide-react';
 
 function BannerSuscripcion() {
   const [s, setS] = useState(null);
@@ -26,15 +28,16 @@ function BannerSuscripcion() {
   const vencida = s.estado_suscripcion === 'vencida' || s.estado_suscripcion === 'suspendida';
   if (vencida) {
     return (
-      <div className="card" style={{ borderColor: '#c0392b', background: '#fdf0ef' }}>
-        ⚠️ La suscripción de tu gimnasio venció y el sistema está bloqueado.{' '}
+      <div className="card aviso peligro">
+        <TriangleAlert size={19} color="#ff6b7a" /> La suscripción de tu gimnasio venció y el sistema está bloqueado.{' '}
         <Link to="/suscripcion">Renueva aquí para seguir usándolo</Link>.
       </div>
     );
   }
   if (s.dias_restantes != null && s.dias_restantes <= 14) {
     return (
-      <div className="card" style={{ borderColor: '#c27803', background: '#fff8e6' }}>
+      <div className="card aviso alerta">
+        <TriangleAlert size={19} color="#ffb84d" />
         {s.estado_suscripcion === 'prueba'
           ? `Estás en prueba gratis: te quedan ${s.dias_restantes} días.`
           : `Tu suscripción vence en ${s.dias_restantes} días.`}{' '}
@@ -61,22 +64,22 @@ function Layout() {
   return (
     <>
       <header className="topbar">
-        <strong>GymSaaS</strong>
+        <Logo to="/" />
         <nav>
-          <NavLink to="/" end>Dashboard</NavLink>
-          <NavLink to="/miembros">Miembros</NavLink>
-          <NavLink to="/vencimientos">Vencimientos</NavLink>
-          <NavLink to="/productos">Productos</NavLink>
-          <NavLink to="/planes">Planes</NavLink>
-          {vende && <NavLink to="/vender">Vender</NavLink>}
-          {veCaja && <NavLink to="/caja">Caja</NavLink>}
-          {esAdmin && <NavLink to="/usuarios">Usuarios</NavLink>}
-          {esAdmin && <NavLink to="/suscripcion">Suscripción</NavLink>}
-          {veCaja && <NavLink to="/auditoria">Auditoría</NavLink>}
+          <NavLink to="/" end><LayoutDashboard size={16} />Dashboard</NavLink>
+          <NavLink to="/miembros"><Users size={16} />Miembros</NavLink>
+          <NavLink to="/vencimientos"><BellRing size={16} />Vencimientos</NavLink>
+          <NavLink to="/productos"><PackageCheck size={16} />Productos</NavLink>
+          <NavLink to="/planes"><ClipboardList size={16} />Planes</NavLink>
+          {vende && <NavLink to="/vender"><ShoppingCart size={16} />Vender</NavLink>}
+          {veCaja && <NavLink to="/caja"><Wallet size={16} />Caja</NavLink>}
+          {esAdmin && <NavLink to="/usuarios"><UserCog size={16} />Usuarios</NavLink>}
+          {esAdmin && <NavLink to="/suscripcion"><CreditCard size={16} />Suscripción</NavLink>}
+          {veCaja && <NavLink to="/auditoria"><ShieldCheck size={16} />Auditoría</NavLink>}
         </nav>
         <span className="spacer" />
-        <span className="muted">{usuario.nombre} ({usuario.rol})</span>
-        <button className="link" onClick={salir}>Salir</button>
+        <span className="usuario">{usuario.nombre} · {usuario.rol}</span>
+        <button className="link" onClick={salir}><LogOut size={16} />Salir</button>
       </header>
       <main className="container">
         <BannerSuscripcion />

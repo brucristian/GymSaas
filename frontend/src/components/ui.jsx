@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 // Componentes pequeños compartidos: cargas, estados vacíos y fechas.
 export function Cargando({ texto = 'Cargando…' }) {
   return (
@@ -35,4 +36,24 @@ export function enlaceWhatsApp(telefono, mensaje) {
   let tel = String(telefono).replace(/\D/g, '');
   if (tel.length === 10) tel = `57${tel}`;
   return `https://wa.me/${tel}?text=${encodeURIComponent(mensaje)}`;
+}
+
+// Aparece con animación cuando entra en pantalla (respeta reduced-motion vía CSS).
+export function Reveal({ children, className = '', as: Tag = 'div', delay = 0 }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      (entradas) => entradas.forEach((e) => e.isIntersecting && e.target.classList.add('visible')),
+      { threshold: 0.12 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+  return (
+    <Tag ref={ref} className={`reveal ${className}`} style={delay ? { transitionDelay: `${delay}ms` } : undefined}>
+      {children}
+    </Tag>
+  );
 }
