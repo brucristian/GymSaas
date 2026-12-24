@@ -16,14 +16,14 @@ export function MockPanel() {
   return (
     <div className="mock" aria-hidden="true">
       <div className="mock-cabecera">
-        <span className="mock-punto" style={{ background: '#ff6b7a' }} />
-        <span className="mock-punto" style={{ background: '#ffb84d' }} />
-        <span className="mock-punto" style={{ background: '#2ee6a8' }} />
+        <span className="mock-punto" style={{ background: '#e07a6b' }} />
+        <span className="mock-punto" style={{ background: '#e8c47c' }} />
+        <span className="mock-punto" style={{ background: '#5d9c7f' }} />
         <span style={{ marginLeft: 8 }}>Panel de tu gimnasio · en vivo</span>
       </div>
       <div className="mock-stats">
-        <div className="mock-stat"><b style={{ color: '#2ee6a8' }}>248</b><span>Miembros activos</span></div>
-        <div className="mock-stat"><b style={{ color: '#ffb84d' }}>17</b><span>Por vencer</span></div>
+        <div className="mock-stat"><b style={{ color: '#5d9c7f' }}>248</b><span>Miembros activos</span></div>
+        <div className="mock-stat"><b style={{ color: '#e8c47c' }}>17</b><span>Por vencer</span></div>
         <div className="mock-stat"><b>$1.9M</b><span>Ingresos del mes</span></div>
       </div>
       <div className="mock-barras">
@@ -52,7 +52,7 @@ export default function AuthLayout({ children }) {
         </ul>
         <MockPanel />
         <p className="auth-precio">
-          <Sparkles size={18} color="#2ee6a8" />
+          <Sparkles size={18} color="#5d9c7f" />
           <span><strong>Prueba gratis 14 días</strong> · luego $70.000 COP/mes · pagas por Nequi o transferencia</span>
           <Link to="/precios">Ver precios</Link>
         </p>

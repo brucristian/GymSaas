@@ -58,10 +58,10 @@ function GraficaEstados({ conteos }) {
     conteos.activos + conteos.por_vencer + conteos.vencidos + conteos.sin_membresia;
   if (!total) return null;
   const barras = [
-    ['Activos', conteos.activos, '#1e8e3e'],
-    ['Por vencer', conteos.por_vencer, '#e8a13a'],
-    ['Vencidos', conteos.vencidos, '#d64541'],
-    ['Sin membresía', conteos.sin_membresia, '#9aa5b1'],
+    ['Activos', conteos.activos, '#3f7d63'],
+    ['Por vencer', conteos.por_vencer, '#d9a84e'],
+    ['Vencidos', conteos.vencidos, '#c65d4e'],
+    ['Sin membresía', conteos.sin_membresia, '#a99c86'],
   ];
   return (
     <section className="card">
@@ -103,9 +103,9 @@ function GraficaIngresos() {
     <section className="card">
       <h3>Ingresos del mes: {pesos(rep.totales.total)}</h3>
       <p className="muted grafica-leyenda">
-        <span className="punto" style={{ background: '#38b6ff' }} /> Membresías{' '}
+        <span className="punto" style={{ background: '#d4af69' }} /> Membresías{' '}
         {pesos(rep.totales.membresias)} ·{' '}
-        <span className="punto" style={{ background: '#2ee6a8' }} /> Productos{' '}
+        <span className="punto" style={{ background: '#5d9c7f' }} /> Productos{' '}
         {pesos(rep.totales.productos)}
       </p>
       {rep.totales.total === 0 ? (
@@ -123,10 +123,10 @@ function GraficaIngresos() {
               <g key={d.fecha}>
                 <title>{`Día ${dia}: ${pesos(d.total)} (membresías ${pesos(d.membresias)}, productos ${pesos(d.productos)})`}</title>
                 {d.membresias > 0 && (
-                  <rect x={x} y={base - hMemb} width={anchoBarra} height={hMemb} rx="3" fill="#0b6bcb" />
+                  <rect x={x} y={base - hMemb} width={anchoBarra} height={hMemb} rx="3" fill="#c9a24d" />
                 )}
                 {d.productos > 0 && (
-                  <rect x={x} y={base - hMemb - hProd} width={anchoBarra} height={hProd} rx="3" fill="#22a55b" />
+                  <rect x={x} y={base - hMemb - hProd} width={anchoBarra} height={hProd} rx="3" fill="#3f7d63" />
                 )}
                 {(dia === 1 || dia % 5 === 0) && (
                   <text x={x + anchoBarra / 2} y={alto - 8} textAnchor="middle" className="grafica-eje">
@@ -137,7 +137,7 @@ function GraficaIngresos() {
             );
           })}
           <line x1={margen.izq} y1={margen.arriba + utilAlto}
-                x2={ancho - margen.der} y2={margen.arriba + utilAlto} stroke="#dde3ea" />
+                x2={ancho - margen.der} y2={margen.arriba + utilAlto} stroke="#4a4033" />
         </svg>
       )}
     </section>

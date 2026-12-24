@@ -203,7 +203,7 @@ export default function Precios() {
 
       <section className="cta-final">
         <Reveal className="cta-final-caja">
-          <MessagesSquare size={34} color="#38b6ff" />
+          <MessagesSquare size={34} color="#d4af69" />
           <h2>Deja el cuaderno. <span className="grad-texto">Empieza hoy.</span></h2>
           <p>Prueba GymSaaS 14 días con todas las funciones, sin tarjeta. Si te sirve, sigues por $70.000 al mes.</p>
           <Link to="/registro" className="btn btn-grande">Crear mi cuenta gratis <ArrowRight size={18} /></Link>
