@@ -707,3 +707,85 @@ th,td{border-bottom-color:rgba(0,30,120,.1)}tbody tr:hover{background:#f4f7ff}
   .coreo-cartas{height:auto;display:grid;gap:14px}.coreo-carta{position:static;transform:none!important;opacity:1!important;width:auto}
   .modulo-enlace{transition:none}
 }
+
+
+/* ===== Panel interno brutalista funcional (solo app, no landing) ===== */
+.panel-brutal{--papel:#f2efe6;--tinta:#0a0a0a;--lima:#c8f31d;--azul-b:#0038d6;min-height:100vh;background:var(--papel);color:var(--tinta);
+ background-image:linear-gradient(rgba(10,10,10,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,10,.045) 1px,transparent 1px);background-size:44px 44px}
+.panel-brutal .topbar{background:var(--tinta);border-bottom:3px solid var(--tinta);backdrop-filter:none;padding:10px 20px}
+.panel-brutal .logo{color:#fff;font-family:Anton,Inter,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em}
+.panel-brutal .logo em{color:var(--lima);-webkit-text-fill-color:var(--lima)}
+.panel-brutal .logo-icono{background:var(--lima);color:var(--tinta);border-radius:2px;box-shadow:3px 3px 0 var(--azul-b)}
+.panel-brutal .topbar nav a{color:#d8d8d8;border-radius:2px;text-transform:uppercase;font-size:12px;letter-spacing:.06em;padding:8px 10px}
+.panel-brutal .topbar nav a:hover{color:var(--tinta);background:#fff;transform:none}
+.panel-brutal .topbar nav a.active{background:var(--lima);color:var(--tinta);box-shadow:3px 3px 0 var(--azul-b)}
+.panel-brutal .topbar .usuario{color:#bbb;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+.panel-brutal .topbar button.link{color:#fff}.panel-brutal .topbar button.link:hover{color:var(--lima)}
+.panel-brutal .container{max-width:1240px}
+.panel-brutal h2{font-family:Anton,Inter,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(34px,4.5vw,54px);line-height:.98;letter-spacing:.01em;margin:6px 0 14px}
+.panel-brutal h3{font-family:Anton,Inter,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em}
+.panel-brutal .subtitulo,.panel-brutal .muted{color:#444}
+.panel-brutal .card{background:#fff;border:2px solid var(--tinta);border-radius:2px;box-shadow:6px 6px 0 var(--tinta);backdrop-filter:none}
+.panel-brutal .aviso.peligro{background:#ffe3de}.panel-brutal .aviso.alerta{background:#fff3c4}
+.panel-brutal button,.panel-brutal .btn{background:var(--tinta);color:#fff;border:2px solid var(--tinta);border-radius:2px;box-shadow:4px 4px 0 var(--lima);text-transform:uppercase;font-size:13px;letter-spacing:.05em}
+.panel-brutal button:hover,.panel-brutal .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--lima)}
+.panel-brutal button:active,.panel-brutal .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--lima)}
+.panel-brutal button.secondary,.panel-brutal .btn.secondary{background:#fff;color:var(--tinta);box-shadow:4px 4px 0 var(--tinta)}
+.panel-brutal button.whatsapp{background:#0a7a4b;box-shadow:4px 4px 0 var(--tinta)}
+.panel-brutal button.link{background:none;border:0;box-shadow:none;color:var(--azul-b);text-transform:none}
+.panel-brutal :focus-visible{outline:3px solid var(--azul-b);outline-offset:2px}
+.panel-brutal label{text-transform:uppercase;font-size:11px;letter-spacing:.08em;color:var(--tinta)}
+.panel-brutal input,.panel-brutal select,.panel-brutal textarea{border:2px solid var(--tinta);border-radius:2px;background:#fff;color:var(--tinta)}
+.panel-brutal input:focus,.panel-brutal select:focus,.panel-brutal textarea:focus{border-color:var(--tinta);box-shadow:4px 4px 0 var(--lima);outline:none}
+.panel-brutal .stats{gap:0;border:2px solid var(--tinta);box-shadow:6px 6px 0 var(--tinta);background:#fff;margin-bottom:22px}
+.panel-brutal .stat{border:0;border-right:2px solid var(--tinta);border-radius:0;box-shadow:none;background:#fff;padding:16px}
+.panel-brutal .stat:last-child{border-right:0}
+.panel-brutal .stat:hover{transform:none;background:#fbffe8}
+.panel-brutal .stat::before{display:none}
+.panel-brutal .stat b{font-family:Anton,Inter,sans-serif;font-weight:400;font-size:44px;line-height:1;color:var(--tinta)}
+.panel-brutal .stat span{text-transform:uppercase;font-size:11px;letter-spacing:.09em;color:#333;font-weight:700}
+.panel-brutal .stat.ok b,.panel-brutal .stat.warn b,.panel-brutal .stat.bad b{color:var(--tinta)}
+.panel-brutal .stat.warn{background:#fff3c4}.panel-brutal .stat.bad{background:#ffe3de}
+.panel-brutal .stat.money b{background:none;color:var(--azul-b);-webkit-text-fill-color:var(--azul-b);font-size:34px}
+.panel-brutal .tabla-wrap{overflow-x:auto;border:2px solid var(--tinta);box-shadow:6px 6px 0 var(--tinta);background:#fff}
+.panel-brutal table{border:0;border-radius:0;background:#fff}
+.panel-brutal th{background:var(--tinta);color:#fff;font-size:11px;letter-spacing:.1em;padding:11px 13px}
+.panel-brutal td{border-bottom:1.5px solid var(--tinta);color:var(--tinta)}
+.panel-brutal tbody tr:hover{background:rgba(200,243,29,.28)}
+.panel-brutal .badge{border:1.5px solid var(--tinta);border-radius:2px;text-transform:uppercase;font-size:11px}
+.panel-brutal .badge.activa{background:var(--lima);color:var(--tinta)}
+.panel-brutal .badge.por_vencer{background:#ffe45c;color:var(--tinta)}
+.panel-brutal .badge.vencida{background:#ff5c47;color:#fff}
+.panel-brutal .badge.sin_membresia{background:#e5e1d5;color:var(--tinta)}
+.panel-brutal .barra-fondo{background:#e5e1d5;border:1.5px solid var(--tinta);border-radius:0;height:16px}
+.panel-brutal .barra-relleno{border-radius:0}
+.panel-brutal .producto{border:2px solid var(--tinta);border-radius:2px;background:#fff;color:var(--tinta);box-shadow:4px 4px 0 var(--tinta)}
+.panel-brutal .producto:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--lima);border-color:var(--tinta)}
+.panel-brutal .modal{border:2px solid var(--tinta);box-shadow:8px 8px 0 var(--tinta);border-radius:2px}
+.panel-brutal .overlay{background:rgba(10,10,10,.62);backdrop-filter:none}
+.panel-brutal .total{border-top:2px solid var(--tinta);font-family:Anton,Inter,sans-serif;font-weight:400;text-transform:uppercase}
+.panel-brutal .estado-vacio{border:2px dashed var(--tinta);background:#fff}
+.panel-brutal .spinner{border-color:#ddd;border-top-color:var(--tinta)}
+/* Inventario */
+.inv-cabecera{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:3px solid var(--tinta);padding-bottom:14px;margin-bottom:20px}
+.inv-etiqueta{display:inline-block;background:var(--lima);border:2px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta);padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.inv-cabecera h2{margin:10px 0 0}
+.inv-filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.inv-filtros input{flex:2 1 240px}.inv-filtros select{flex:1 1 170px;width:auto}
+.inv-stock{font-family:Anton,Inter,sans-serif;font-size:26px;line-height:1}
+.inv-barra{height:10px;border:1.5px solid var(--tinta);background:#e5e1d5;margin-top:6px;min-width:90px}
+.inv-barra i{display:block;height:100%;background:var(--lima)}
+.inv-barra.baja i{background:#ff5c47}
+.inv-nombre{font-weight:800;text-transform:uppercase}
+@media(max-width:760px){.panel-brutal .stat{border-right:0;border-bottom:2px solid var(--tinta)}.panel-brutal .stat:last-child{border-bottom:0}
+ .panel-brutal .topbar nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.panel-brutal .topbar nav a{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.panel-brutal *{transition:none!important;animation:none!important}}
+
+/* Segundo pin: disciplina editorial premium */
+.panel-brutal .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:.68rem;font-weight:700}
+.panel-brutal .kpi{border-top:1px solid #111}
+.panel-brutal table td{border-bottom:1px solid rgba(17,17,17,.18)}
+.panel-brutal .badge::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:.45em;vertical-align:middle}
+.panel-brutal button,.panel-brutal .btn{border-radius:2px}
+.panel-brutal .alerta{border-left:3px solid #e10600}
+@media (prefers-reduced-motion:no-preference){.panel-brutal .card,.panel-brutal tr{transition:background .18s ease,transform .18s ease}}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { api, pesos } from '../api.js';
 
 const CATEGORIAS = ['suplementos', 'bebidas', 'ropa', 'accesorios'];
@@ -37,14 +37,14 @@ function Nuevo({ onListo }) {
   return (
     <form className="card inline" onSubmit={enviar}>
       <input placeholder="Nombre" value={f.nombre} onChange={set('nombre')} required />
-      <select value={f.categoria} onChange={set('categoria')}>
+      <select value={f.categoria} onChange={set('categoria')} aria-label="Categoría">
         {CATEGORIAS.map((c) => <option key={c} value={c}>{c}</option>)}
       </select>
       <input type="number" min="0" placeholder="Precio venta" value={f.precio_venta} onChange={set('precio_venta')} required />
       <input type="number" min="0" placeholder="Costo" value={f.precio_costo} onChange={set('precio_costo')} required />
       <input type="number" min="0" placeholder="Stock inicial" value={f.stock_inicial} onChange={set('stock_inicial')} />
       <input type="number" min="0" placeholder="Stock mínimo" value={f.stock_minimo} onChange={set('stock_minimo')} />
-      <button type="submit">Agregar</button>
+      <button type="submit">Agregar ↗</button>
       {error && <p className="error">{error}</p>}
     </form>
   );
@@ -55,6 +55,8 @@ export default function Productos() {
   const esAdmin = usuario.rol === 'administrador';
   const [lista, setLista] = useState([]);
   const [error, setError] = useState('');
+  const [busqueda, setBusqueda] = useState('');
+  const [categoria, setCategoria] = useState('todas');
 
   async function cargar() {
     try {
@@ -78,38 +80,87 @@ export default function Productos() {
     }
   }
 
+  // KPIs calculados de los datos reales que devuelve el API.
+  const kpis = useMemo(() => ({
+    productos: lista.length,
+    unidades: lista.reduce((s, p) => s + (Number(p.stock_actual) || 0), 0),
+    bajo: lista.filter((p) => p.bajo_stock).length,
+    valor: lista.reduce((s, p) => s + (Number(p.precio_venta) || 0) * (Number(p.stock_actual) || 0), 0),
+  }), [lista]);
+
+  const visibles = lista.filter((p) =>
+    (categoria === 'todas' || p.categoria === categoria) &&
+    p.nombre.toLowerCase().includes(busqueda.trim().toLowerCase()));
+
   return (
     <>
-      <h2>Productos</h2>
+      <div className="inv-cabecera">
+        <div>
+          <span className="inv-etiqueta">Inventario ↗ Control total</span>
+          <h2>Productos</h2>
+        </div>
+        <p className="muted">Stock, precios y alertas en una sola retícula.</p>
+      </div>
+
+      <div className="stats">
+        <div className="stat"><b>{kpis.productos}</b><span>Productos ↗</span></div>
+        <div className="stat ok"><b>{kpis.unidades}</b><span>Unidades en stock</span></div>
+        <div className={`stat ${kpis.bajo ? 'bad' : 'ok'}`}><b>{kpis.bajo}</b><span>Bajo stock</span></div>
+        <div className="stat money"><b>{pesos(kpis.valor)}</b><span>Valor del inventario</span></div>
+      </div>
+
       {esAdmin && <Nuevo onListo={cargar} />}
       {error && <p className="error">{error}</p>}
-      <table>
-        <thead>
-          <tr>
-            <th>Producto</th><th>Categoría</th><th>Precio</th>
-            {esAdmin && <th>Costo</th>}
-            <th>Stock</th>{esAdmin && <th></th>}
-          </tr>
-        </thead>
-        <tbody>
-          {lista.map((p) => (
-            <tr key={p.id}>
-              <td>{p.nombre}</td>
-              <td>{p.categoria}</td>
-              <td>{pesos(p.precio_venta)}</td>
-              {esAdmin && <td>{pesos(p.precio_costo)}</td>}
-              <td>
-                <span className={`badge ${p.bajo_stock ? 'vencida' : 'activa'}`}>{p.stock_actual}</span>
-                {p.bajo_stock && <span className="muted"> bajo</span>}
-              </td>
-              {esAdmin && <td><button className="small" onClick={() => entrada(p)}>+ Stock</button></td>}
+
+      <div className="inv-filtros">
+        <input placeholder="BUSCAR PRODUCTO…" value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)} aria-label="Buscar producto" />
+        <select value={categoria} onChange={(e) => setCategoria(e.target.value)} aria-label="Filtrar por categoría">
+          <option value="todas">Todas las categorías</option>
+          {CATEGORIAS.map((c) => <option key={c} value={c}>{c}</option>)}
+        </select>
+      </div>
+
+      <div className="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th><th>Categoría</th><th>Precio</th>
+              {esAdmin && <th>Costo</th>}
+              <th>Stock</th>{esAdmin && <th></th>}
             </tr>
-          ))}
-          {lista.length === 0 && (
-            <tr><td colSpan={esAdmin ? 6 : 4} className="muted">No hay productos.</td></tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {visibles.map((p) => {
+              const nivel = Math.min(100, Math.round(
+                ((Number(p.stock_actual) || 0) / Math.max((Number(p.stock_minimo) || 0) * 3, 10)) * 100));
+              return (
+                <tr key={p.id}>
+                  <td className="inv-nombre">{p.nombre}</td>
+                  <td>{p.categoria}</td>
+                  <td>{pesos(p.precio_venta)}</td>
+                  {esAdmin && <td>{pesos(p.precio_costo)}</td>}
+                  <td>
+                    <span className="inv-stock">{p.stock_actual}</span>{' '}
+                    {p.bajo_stock
+                      ? <span className="badge vencida">Bajo</span>
+                      : <span className="badge activa">OK</span>}
+                    <div className={`inv-barra ${p.bajo_stock ? 'baja' : ''}`} aria-hidden="true">
+                      <i style={{ width: `${nivel}%` }} />
+                    </div>
+                  </td>
+                  {esAdmin && <td><button className="small" onClick={() => entrada(p)}>+ Stock</button></td>}
+                </tr>
+              );
+            })}
+            {visibles.length === 0 && (
+              <tr><td colSpan={esAdmin ? 6 : 4} className="muted">
+                {lista.length === 0 ? 'No hay productos.' : 'Ningún producto coincide con el filtro.'}
+              </td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }

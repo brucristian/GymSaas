@@ -62,7 +62,7 @@ function Layout() {
   }
 
   return (
-    <>
+    <div className="panel-brutal">
       <header className="topbar">
         <Logo to="/" />
         <nav>
@@ -85,7 +85,7 @@ function Layout() {
         <BannerSuscripcion />
         <Outlet />
       </main>
-    </>
+    </div>
   );
 }
 
