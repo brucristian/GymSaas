@@ -99,6 +99,97 @@ function Cabecera({ etiqueta, titulo, texto }) {
 
 
 
+
+// Módulos editoriales: lista grande, hover atenúa los demás y previsualiza.
+const MODULOS = [
+  ['Miembros', 'Cada persona, su plan y su estado en una sola vista.', [['128', 'activos'], ['12', 'por vencer'], ['4', 'vencidos']]],
+  ['Vencimientos', 'Quién vence esta semana, listo para avisar por WhatsApp.', [['12', 'avisos listos'], ['1 clic', 'por WhatsApp'], ['0', 'olvidados']]],
+  ['Caja', 'Lo que entró hoy, por membresías y productos, sin cuentas a mano.', [['$485.000', 'hoy · ejemplo'], ['2', 'métodos de pago'], ['✓', 'cuadra al cerrar']]],
+  ['Inventario', 'Suplementos y bebidas con stock que se descuenta solo.', [['10', 'productos'], ['3', 'por reponer'], ['0', 'sorpresas']]],
+  ['Ingresos', 'El mes en una gráfica para decidir con datos.', [['$1.54M', 'mes · ejemplo'], ['+38%', 'vs. mes anterior'], ['2', 'fuentes claras']]],
+];
+function ModulosEditoriales() {
+  const [activo, setActivo] = useState(0);
+  const [nombre, texto, datos] = MODULOS[activo];
+  return (
+    <section className="seccion modulos-seccion" id="modulos">
+      <Cabecera etiqueta="Módulos" titulo="Pasa el cursor. Mira tu gimnasio." texto="Cinco módulos, una sola pantalla. Toca o pasa el cursor para previsualizar cada uno." />
+      <div className="modulos-grid">
+        <div className="modulos-lista" role="list">
+          {MODULOS.map(([n], i) => (
+            <button key={n} type="button" role="listitem"
+              className={`modulo-enlace ${i === activo ? 'activo' : 'atenuado'}`}
+              onMouseEnter={() => setActivo(i)} onFocus={() => setActivo(i)} onClick={() => setActivo(i)}
+              aria-pressed={i === activo}>
+              <span className="modulo-num">0{i + 1}</span>{n}<ArrowRight size={30} aria-hidden="true" />
+            </button>
+          ))}
+        </div>
+        <div className="modulo-vista" key={nombre} aria-live="polite">
+          <span className="modulo-vista-etiqueta">Vista previa · ejemplo</span>
+          <h3>{nombre}</h3>
+          <p>{texto}</p>
+          <div className="modulo-datos">
+            {datos.map(([v, l]) => <div key={l}><b>{v}</b><span>{l}</span></div>)}
+          </div>
+          <Link to="/registro" className="btn-pill azul-pill">PROBARLO GRATIS <ArrowRight size={16} /></Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Scroll coreografiado: titular fijo y tarjetas que entran en diagonal y se apilan.
+const COREO = [
+  ['Registra', 'Miembros y planes en minutos, sin migrar cuadernos a mano alzada.'],
+  ['Avisa', 'Vencimientos por WhatsApp antes de que el miembro se vaya.'],
+  ['Vende', 'Renovaciones y productos desde recepción o el celular.'],
+  ['Crece', 'Caja e ingresos claros para decidir el siguiente paso.'],
+];
+function Coreografia() {
+  const ref = useRef(null); const cartasRef = useRef([]);
+  useEffect(() => {
+    const seccion = ref.current;
+    if (!seccion || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0, actual = 0, destino = 0, vivo = true;
+    const medir = () => { const r = seccion.getBoundingClientRect(); const t = seccion.offsetHeight - innerHeight; destino = t > 0 ? Math.min(Math.max(-r.top / t, 0), 1) : 0; };
+    const pintar = () => {
+      actual += (destino - actual) * 0.1;
+      cartasRef.current.forEach((c, i) => {
+        if (!c) return;
+        const local = Math.min(Math.max(actual * COREO.length - i, 0), 1);
+        const x = (1 - local) * (i % 2 ? -46 : 46);
+        const y = (1 - local) * 120 + i * 14;
+        c.style.transform = `translate3d(${x}vw, ${y}px, 0) rotate(${(1 - local) * (i % 2 ? 5 : -5)}deg)`;
+        c.style.opacity = String(0.15 + local * 0.85);
+      });
+      if (vivo && Math.abs(destino - actual) > 0.0004) raf = requestAnimationFrame(pintar); else raf = 0;
+    };
+    const alScroll = () => { medir(); if (!raf) raf = requestAnimationFrame(pintar); };
+    medir(); actual = destino; pintar();
+    addEventListener('scroll', alScroll, { passive: true }); addEventListener('resize', alScroll, { passive: true });
+    return () => { vivo = false; cancelAnimationFrame(raf); removeEventListener('scroll', alScroll); removeEventListener('resize', alScroll); };
+  }, []);
+  return (
+    <section className="coreografia" ref={ref} aria-label="Cómo crece tu gimnasio con GymSaaS">
+      <div className="coreo-sticky">
+        <div className="coreo-titulo">
+          <span className="eyebrow"><span className="punto-vivo" />El recorrido</span>
+          <h2 className="titulo-sport">BAJA.<br />TODO ENCAJA.</h2>
+          <p>Cuatro movimientos, un solo sistema.</p>
+        </div>
+        <div className="coreo-cartas">
+          {COREO.map(([t, texto], i) => (
+            <article key={t} ref={(el) => { cartasRef.current[i] = el; }} className={`coreo-carta c${i}`}>
+              <span>0{i + 1}</span><h3>{t}</h3><p>{texto}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // Showcase premium: mancuerna cromada fotorrealista que rota y cambia de
 // ángulo con el progreso del scroll (crossfade + transform, GPU, rAF).
 // Sin librerías. Respeta prefers-reduced-motion (imagen estática).
@@ -172,8 +263,20 @@ function ShowcasePremium() {
 }
 
 export default function Precios() {
+  const [modo, setModo] = useState(() => { try { return localStorage.getItem('gymsaas-modo') === 'prestigio' ? 'prestigio' : 'energia'; } catch { return 'energia'; } });
+  const [cortina, setCortina] = useState(false);
+  const cambiarModo = (nuevo) => {
+    if (nuevo === modo) return;
+    const aplicar = () => { setModo(nuevo); try { localStorage.setItem('gymsaas-modo', nuevo); } catch {} };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { aplicar(); return; }
+    setCortina(true);
+    setTimeout(aplicar, 340);
+    setTimeout(() => setCortina(false), 780);
+  };
+  const prestigio = modo === 'prestigio';
   return (
-    <div className="landing">
+    <div className={`landing modo-${modo}`}>
+      {cortina && <div className="cortinilla" aria-hidden="true"><span>GYMSAAS</span></div>}
       <header className="landing-header">
         <Logo />
         <nav>
@@ -186,14 +289,14 @@ export default function Precios() {
         </nav>
       </header>
 
-      <section className="hero-sport">
-        <img className="hero-foto" src="/img/hero-atleta-3d.webp" alt="Atleta 3D levantando una mancuerna" fetchPriority="high" />
+      <section className={`hero-sport ${prestigio ? 'hero-prestigio' : ''}`}>
+        <img className="hero-foto" key={modo} src={prestigio ? '/img/mancuerna-premium-1.webp' : '/img/hero-atleta-3d.webp'} alt={prestigio ? 'Mancuerna cromada premium flotando' : 'Atleta 3D levantando una mancuerna'} fetchPriority="high" />
         <div className="hero-velo" />
         <div className="hero-contenido">
           <span className="hero-pildora"><Zap size={15} /> Prueba 14 días · Todo incluido · Sin tarjeta</span>
-          <span className="hero-kicker">Software para gimnasios · Cartagena</span>
-          <h1><span className="linea linea-1">TU GIMNASIO.</span><span className="linea linea-2">SIN LÍMITES.</span></h1>
-          <p className="hero-sub">Miembros, vencimientos, ventas y caja en tiempo real.<br />Hecho para moverte a tu ritmo.</p>
+          <span className="hero-kicker">{prestigio ? 'Edición prestigio · Cartagena' : 'Software para gimnasios · Cartagena'}</span>
+          {prestigio ? <h1 className="titular-serif"><span className="linea linea-1">Tu gimnasio,</span><span className="linea linea-2">en su mejor versión.</span></h1> : <h1><span className="linea linea-1">TU GIMNASIO.</span><span className="linea linea-2">SIN LÍMITES.</span></h1>}
+          <p className="hero-sub">{prestigio ? 'Precisión, calma y control: cada miembro, cada peso y cada vencimiento en su sitio.' : <>Miembros, vencimientos, ventas y caja en tiempo real.<br />Hecho para moverte a tu ritmo.</>}</p>
           <div className="hero-ctas">
             <Link to="/registro" className="btn-pill">PROBAR GRATIS <ArrowRight size={18} /></Link>
             <a href="#precio" className="btn-pill fantasma">VER EL PLAN</a>
@@ -211,6 +314,17 @@ export default function Precios() {
         </div>
         <div className="hero-indicadores" aria-hidden="true">
           <span className="activo">01</span><i /><span>02</span><span>03</span>
+        </div>
+        <div className="hero-microdatos" aria-hidden="true">
+          <span className="md-tl">Cartagena · Software para gimnasios</span>
+          <span className="md-tr">14 días gratis · Sin tarjeta</span>
+          <span className="md-bl">$70.000 COP / mes · Todo incluido</span>
+          <span className="md-br">Desliza ↓</span>
+        </div>
+        <div className="conmutador" role="group" aria-label="Cambiar el ambiente de la portada">
+          <button type="button" className={!prestigio ? 'activo' : ''} aria-pressed={!prestigio} onClick={() => cambiarModo('energia')}>ENERGÍA</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" className={prestigio ? 'activo' : ''} aria-pressed={prestigio} onClick={() => cambiarModo('prestigio')}>PRESTIGIO</button>
         </div>
         <div className="hero-diagonal" aria-hidden="true" />
       </section>
@@ -248,6 +362,8 @@ export default function Precios() {
         </div>
       </section>
 
+
+      <ModulosEditoriales />
 
       <section className="seccion producto-seccion">
         <div className="producto-grid">
@@ -344,6 +460,8 @@ export default function Precios() {
           ))}
         </div>
       </section>
+
+      <Coreografia />
 
       <section className="seccion" id="funciones">
         <Cabecera etiqueta="Funciones" titulo="Todo tu gimnasio, en un solo lugar"
