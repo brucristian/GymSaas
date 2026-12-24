@@ -789,3 +789,114 @@ th,td{border-bottom-color:rgba(0,30,120,.1)}tbody tr:hover{background:#f4f7ff}
 .panel-brutal button,.panel-brutal .btn{border-radius:2px}
 .panel-brutal .alerta{border-left:3px solid #e10600}
 @media (prefers-reduced-motion:no-preference){.panel-brutal .card,.panel-brutal tr{transition:background .18s ease,transform .18s ease}}
+
+/* ===== Identidad única GymSaaS: landing, acceso y panel (2026-12-23) =====
+   Sistema: hueso papel + negro tinta + lima + azul eléctrico puntual.
+   Mismo lenguaje que el panel brutalista: bordes 2px, sombras duras,
+   esquinas rectas, Anton y etiquetas editoriales. */
+:root{--papel:#f2efe6;--tinta:#0a0a0a;--lima:#c8f31d;--azul-marca:#0038d6;--borde-u:2px solid var(--tinta);--sombra-u:6px 6px 0 var(--tinta)}
+body{background:var(--papel)}
+.landing{background:var(--papel);color:var(--tinta)}
+.landing .seccion{background:transparent}
+.landing .titulo-sport{color:var(--tinta)}
+.landing .eyebrow{color:var(--tinta);letter-spacing:.24em}
+.landing .punto-vivo{background:var(--lima);border:1.5px solid var(--tinta)}
+/* Header = topbar del panel */
+.landing-header{background:var(--tinta)!important;border-bottom:3px solid var(--tinta)}
+.landing-header .logo{color:#fff;font-family:Anton,Inter,sans-serif;font-weight:400;text-transform:uppercase}
+.landing-header .logo em{color:var(--lima);-webkit-text-fill-color:var(--lima)}
+.landing-header nav a.enlace{color:#d8d8d8;text-transform:uppercase;font-size:12px;letter-spacing:.06em;border-radius:2px}
+.landing-header nav a.enlace:hover{color:var(--tinta);background:#fff}
+.landing-header .btn{background:var(--lima);color:var(--tinta);border:var(--borde-u);border-radius:2px;box-shadow:3px 3px 0 var(--azul-marca);text-transform:uppercase;font-weight:800}
+.modo-prestigio .landing-header{background:var(--papel)!important;border-bottom:3px solid var(--tinta)}
+.modo-prestigio .landing-header .logo{color:var(--tinta)}
+.modo-prestigio .landing-header .logo em{color:var(--azul-marca);-webkit-text-fill-color:var(--azul-marca)}
+.modo-prestigio .landing-header nav a.enlace{color:#333}
+.modo-prestigio .landing-header nav a.enlace:hover{color:var(--tinta);background:var(--lima)}
+.modo-prestigio .landing-header .btn{background:var(--tinta);color:#fff;box-shadow:3px 3px 0 var(--lima)}
+/* Hero Energía: azul como escena, marco y botones del sistema */
+.hero-sport{border-bottom:3px solid var(--tinta)}
+.hero-diagonal{background:var(--papel);border-top:3px solid var(--tinta)}
+.hero-pildora{background:var(--lima);color:var(--tinta);border:var(--borde-u);border-radius:2px;box-shadow:4px 4px 0 var(--tinta);text-transform:uppercase;letter-spacing:.08em}
+.hero-pildora svg{color:var(--tinta)}
+.hero-kicker{color:var(--lima)}
+.btn-pill{border:var(--borde-u);border-radius:2px;background:var(--lima);color:var(--tinta);box-shadow:5px 5px 0 var(--tinta);text-transform:uppercase}
+.btn-pill:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--tinta)}
+.btn-pill:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+.btn-pill.fantasma{background:transparent;color:#fff;border-color:#fff;box-shadow:5px 5px 0 rgba(10,10,10,.85)}
+.btn-pill.fantasma:hover{background:rgba(255,255,255,.14)}
+.azul-pill{background:var(--azul-marca);color:#fff;border-color:var(--tinta)}
+.hero-notas.claras svg{color:var(--lima)}
+.hero-indicadores .activo{border-bottom-color:var(--lima);color:var(--lima)}
+.metrica-flotante{border:var(--borde-u)!important;border-radius:2px!important;box-shadow:5px 5px 0 var(--tinta)!important}
+.conmutador{background:#fff;border:var(--borde-u);border-radius:2px;box-shadow:4px 4px 0 var(--tinta);color:var(--tinta);backdrop-filter:none}
+.conmutador button{color:#555;border-radius:2px}
+.conmutador button.activo{background:var(--lima);color:var(--tinta)}
+.conmutador button:hover{color:var(--tinta)}
+.conmutador button.activo:hover{color:var(--tinta)}
+/* Prestigio: mismo hueso del panel, serif se queda, botones del sistema */
+.hero-prestigio{background:var(--papel)}
+.hero-prestigio .hero-pildora{background:var(--lima);color:var(--tinta);box-shadow:4px 4px 0 var(--tinta)}
+.hero-prestigio .hero-pildora svg{color:var(--tinta)}
+.hero-prestigio .btn-pill{background:var(--tinta);color:#fff;border-color:var(--tinta);box-shadow:5px 5px 0 var(--lima)}
+.hero-prestigio .btn-pill.fantasma{background:#fff;color:var(--tinta);border-color:var(--tinta);box-shadow:5px 5px 0 var(--tinta)}
+.hero-prestigio .conmutador{background:#fff;border-color:var(--tinta)}
+.hero-prestigio .conmutador button.activo{background:var(--tinta);color:var(--lima)}
+/* Marquesina negra/lima como el panel */
+.marquesina{background:var(--tinta);color:var(--lima);border-block:3px solid var(--tinta);box-shadow:none;font-family:Anton,Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+/* Tarjetas landing = tarjetas del panel */
+.categoria{border:var(--borde-u);border-radius:2px;box-shadow:var(--sombra-u)}
+.categoria.azul{background:var(--azul-marca)}
+.categoria .cat-azul b{color:#fff}
+.funcion{background:#fff;border:var(--borde-u);border-radius:2px;box-shadow:var(--sombra-u)}
+.funcion:hover{transform:translate(-2px,-2px);border-color:var(--tinta);box-shadow:8px 8px 0 var(--lima)}
+.funcion .icono{background:var(--lima);color:var(--tinta);border:1.5px solid var(--tinta);border-radius:2px}
+.funcion:nth-child(3n+2) .icono{background:#dbeafe;color:var(--azul-marca)}
+.funcion:nth-child(3n) .icono{background:var(--tinta);color:var(--lima)}
+.precio-card{background:#fff;border:var(--borde-u);border-radius:2px;box-shadow:8px 8px 0 var(--tinta)}
+.precio-card::before{background:var(--lima);height:8px;border-bottom:2px solid var(--tinta)}
+.precio-valor{color:var(--tinta)}
+.precio-prueba{color:var(--azul-marca)}
+.precio-incluye svg{color:var(--tinta)}
+.faq details{background:#fff;border:var(--borde-u);border-radius:2px;box-shadow:4px 4px 0 var(--tinta)}
+.faq details:hover,.faq details[open]{border-color:var(--tinta);box-shadow:5px 5px 0 var(--lima)}
+/* Módulos y coreografía a juego */
+.modulo-enlace{border-bottom:2px solid var(--tinta);color:var(--tinta)}
+.modulo-enlace .modulo-num{color:var(--azul-marca)}
+.modulo-enlace.activo{color:var(--tinta);background:linear-gradient(90deg,rgba(200,243,29,.45),transparent 70%)}
+.modulo-enlace svg{color:var(--tinta)}
+.modulo-vista{background:var(--tinta);border:var(--borde-u);border-radius:2px;box-shadow:8px 8px 0 var(--lima)}
+.modulo-vista-etiqueta{color:var(--lima)}
+.modulo-vista p{color:#e8e8e8}
+.modulo-datos div{background:#161616;border:1.5px solid #333;border-radius:2px}
+.modulo-datos b{color:var(--lima)}
+.modulo-datos span{color:#ccc}
+.coreografia{background:var(--papel)}
+.coreo-carta{background:#fff;border:var(--borde-u);border-radius:2px;box-shadow:8px 8px 0 var(--tinta)}
+.coreo-carta span{color:var(--azul-marca)}
+/* Showcase premium: oscuro puntual con marco del sistema */
+.showcase-premium{border-block:3px solid var(--tinta)}
+.showcase-pildora{border:2px solid var(--lima)!important;border-radius:2px!important;color:var(--lima)!important;text-transform:uppercase;letter-spacing:.18em}
+.showcase-cta{background:var(--lima);color:var(--tinta)}
+/* Footer negro como topbar */
+.landing-footer{background:var(--tinta);color:#bbb;border-top:3px solid var(--tinta)}
+.landing-footer a{color:#e8e8e8;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+.landing-footer a:hover{color:var(--lima)}
+/* Acceso: azul escena + tarjeta del panel */
+.auth-layout{background:var(--papel)}
+.auth-form{background:var(--papel)}
+.auth-card{background:#fff;border:var(--borde-u);border-radius:2px;box-shadow:8px 8px 0 var(--tinta)}
+.auth-card h2{font-family:Anton,Inter,sans-serif;font-weight:400;text-transform:uppercase}
+.auth-card label{text-transform:uppercase;font-size:11px;letter-spacing:.08em;font-weight:700}
+.auth-card input{border:2px solid var(--tinta);border-radius:2px;background:#fff;color:var(--tinta)}
+.auth-card input:focus{box-shadow:4px 4px 0 var(--lima);outline:none;border-color:var(--tinta)}
+.auth-card button[type=submit]{background:var(--lima);color:var(--tinta);border:var(--borde-u);border-radius:2px;box-shadow:4px 4px 0 var(--tinta);text-transform:uppercase;font-weight:800}
+.auth-card button[type=submit]:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+.auth-card a{color:var(--azul-marca);font-weight:700}
+.auth-hero{border-right:3px solid var(--tinta)}
+.auth-hero .eyebrow{background:var(--lima);border:var(--borde-u);color:var(--tinta);border-radius:2px;box-shadow:3px 3px 0 var(--tinta)}
+.auth-beneficios svg{color:var(--lima)}
+.auth-precio{border:2px solid #fff;border-radius:2px;box-shadow:5px 5px 0 rgba(10,10,10,.85)}
+/* Azul puntual en panel ya presente; enlaces coherentes */
+.panel-brutal a{color:var(--azul-marca)}
+@media(prefers-reduced-motion:reduce){.btn-pill:hover,.btn-pill:active,.funcion:hover{transform:none}}
