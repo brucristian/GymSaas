@@ -37,7 +37,7 @@ function BannerSuscripcion() {
   if (s.dias_restantes != null && s.dias_restantes <= 14) {
     return (
       <div className="card aviso alerta">
-        <TriangleAlert size={19} color="#9a742f" />
+        <TriangleAlert size={19} color="#0038d6" />
         {s.estado_suscripcion === 'prueba'
           ? `Estás en prueba gratis: te quedan ${s.dias_restantes} días.`
           : `Tu suscripción vence en ${s.dias_restantes} días.`}{' '}
