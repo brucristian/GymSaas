@@ -600,3 +600,17 @@ th,td{border-bottom-color:rgba(0,30,120,.1)}tbody tr:hover{background:#f4f7ff}
   .grafica-area,.grafica-punto{opacity:1}
   .mock-laptop{transform:none}
 }
+
+/* Lata energizante viajera con scroll (SVG, GPU, sin librerías) */
+.lata-viajera{position:fixed;top:9vh;right:2.2vw;width:clamp(64px,7.5vw,104px);z-index:40;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 18px 26px rgba(0,24,90,.35))}
+.lata-viajera svg{width:100%;height:auto;display:block;animation:lataBalanceo 3.2s ease-in-out infinite}
+@keyframes lataBalanceo{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-6px)}}
+.lata-gotas{position:absolute;inset:0;pointer-events:none}
+.lata-gotas i{position:absolute;width:7px;height:7px;border-radius:50%;background:#7cc4ff;opacity:0;animation:gotaSube 2.6s ease-in infinite}
+.lata-gotas i:nth-child(1){left:12%;bottom:18%}
+.lata-gotas i:nth-child(2){left:78%;bottom:30%;animation-delay:.8s;background:#ffd60a}
+.lata-gotas i:nth-child(3){left:52%;bottom:8%;animation-delay:1.6s}
+@keyframes gotaSube{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:.95}100%{opacity:0;transform:translateY(-74px) scale(1.15)}}
+@media (max-width:900px){.lata-viajera{width:52px;right:6px;top:12vh;opacity:.92}}
+@media (max-width:560px){.lata-viajera{display:none}}
+@media (prefers-reduced-motion:reduce){.lata-viajera{display:none}}

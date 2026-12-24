@@ -97,9 +97,74 @@ function Cabecera({ etiqueta, titulo, texto }) {
   );
 }
 
+
+// Lata de energizante original en SVG (sin marcas, cero peso de imagen).
+// Viaja, gira y escala con el scroll usando transform (GPU) y rAF con suavizado.
+// Sin librerías: no aumenta la carga. Respeta prefers-reduced-motion.
+function LataEnergizante() {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0, actual = 0, destino = 0, activo = true;
+    const medir = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      destino = max > 0 ? Math.min(scrollY / max, 1) : 0;
+    };
+    const pintar = () => {
+      actual += (destino - actual) * 0.08;
+      const p = actual;
+      // Trayectoria: baja por la derecha, cruza a la izquierda a mitad de página
+      // y vuelve a la derecha al final, girando como si rodara.
+      const x = Math.sin(p * Math.PI * 2) * -38; // vw aprox vía transform
+      const y = p * 62; // vh recorridos
+      const giro = p * 720;
+      const escala = 0.85 + Math.sin(p * Math.PI) * 0.35;
+      el.style.transform = `translate3d(${x}vw, ${y}vh, 0) rotate(${giro}deg) scale(${escala})`;
+      el.style.opacity = p < 0.02 ? String(0.35 + p * 32) : '1';
+      if (activo && Math.abs(destino - actual) > 0.0004) raf = requestAnimationFrame(pintar);
+      else raf = 0;
+    };
+    const alScroll = () => { medir(); if (!raf) raf = requestAnimationFrame(pintar); };
+    medir(); pintar();
+    addEventListener('scroll', alScroll, { passive: true });
+    addEventListener('resize', alScroll, { passive: true });
+    return () => { activo = false; cancelAnimationFrame(raf); removeEventListener('scroll', alScroll); removeEventListener('resize', alScroll); };
+  }, []);
+  return (
+    <div className="lata-viajera" ref={ref} aria-hidden="true">
+      <svg viewBox="0 0 120 220" role="presentation">
+        <defs>
+          <linearGradient id="lataCuerpo" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#001a66" /><stop offset="22%" stopColor="#0057ff" />
+            <stop offset="48%" stopColor="#7cc4ff" /><stop offset="72%" stopColor="#0038d6" />
+            <stop offset="100%" stopColor="#00124d" />
+          </linearGradient>
+          <linearGradient id="lataTapa" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#8a93a6" /><stop offset="45%" stopColor="#e8ecf4" /><stop offset="100%" stopColor="#6b7280" />
+          </linearGradient>
+        </defs>
+        <ellipse cx="60" cy="212" rx="34" ry="6" fill="rgba(0,20,80,.28)" />
+        <path d="M28 26 Q28 12 44 9 L76 9 Q92 12 92 26 L95 196 Q95 210 60 210 Q25 210 25 196 Z" fill="url(#lataCuerpo)" />
+        <ellipse cx="60" cy="12" rx="27" ry="6" fill="url(#lataTapa)" />
+        <ellipse cx="60" cy="12" rx="16" ry="3.4" fill="#c7cedd" />
+        <rect x="54" y="8" width="12" height="7" rx="3" fill="#9aa3b5" />
+        <path d="M25 74 L95 52 L95 92 L25 114 Z" fill="#05070d" opacity="0.88" />
+        <path d="M25 122 L95 100 L95 112 L25 134 Z" fill="#7cc4ff" opacity="0.9" />
+        <path d="M66 78 L46 118 L60 118 L52 146 L78 104 L63 104 Z" fill="#ffd60a" stroke="#05070d" strokeWidth="2" strokeLinejoin="round" />
+        <text x="60" y="168" textAnchor="middle" fontFamily="Anton, sans-serif" fontSize="17" letterSpacing="2" fill="#ffffff">ENERGÍA</text>
+        <text x="60" y="186" textAnchor="middle" fontFamily="Inter, sans-serif" fontSize="8.5" letterSpacing="3" fill="#bfe0ff">GYMSAAS · 0 AZÚCAR</text>
+        <rect x="36" y="30" width="9" height="168" rx="4.5" fill="#ffffff" opacity="0.28" />
+      </svg>
+      <span className="lata-gotas"><i /><i /><i /></span>
+    </div>
+  );
+}
+
 export default function Precios() {
   return (
     <div className="landing">
+      <LataEnergizante />
       <header className="landing-header">
         <Logo />
         <nav>
@@ -113,7 +178,7 @@ export default function Precios() {
       </header>
 
       <section className="hero-sport">
-        <img className="hero-foto" src="/img/hero-atleta-3d.webp" alt="Atleta 3D levantando una mancuerna" />
+        <img className="hero-foto" src="/img/hero-atleta-3d.webp" alt="Atleta 3D levantando una mancuerna" fetchPriority="high" />
         <div className="hero-velo" />
         <div className="hero-contenido">
           <span className="hero-pildora"><Zap size={15} /> Prueba 14 días · Todo incluido · Sin tarjeta</span>
@@ -167,9 +232,9 @@ export default function Precios() {
           <p>Tu operación completa, ordenada como un entrenamiento bien hecho.<br />Sin cuadernos. Sin cuentas a mano.</p>
         </div>
         <div className="categorias">
-          <Reveal className="categoria tilt" {...tiltProps()}><img src="/img/cat-fuerza.webp" alt="Atleta levantando barra" loading="lazy" /><div><b>MIEMBROS</b><span>Planes y vencimientos al día</span></div></Reveal>
-          <Reveal className="categoria tilt" delay={110} {...tiltProps()}><img src="/img/cat-entrena.webp" alt="Atleta entrenando con mancuernas" loading="lazy" /><div><b>ENTRENAMIENTO</b><span>Renovaciones en un clic</span></div></Reveal>
-          <Reveal className="categoria tilt" delay={220} {...tiltProps()}><img src="/img/cat-recepcion.webp" alt="Recepción de gimnasio con tablet" loading="lazy" /><div><b>VENTAS Y CAJA</b><span>Productos, POS e ingresos claros</span></div></Reveal>
+          <Reveal className="categoria tilt" {...tiltProps()}><img src="/img/cat-fuerza.webp" alt="Atleta levantando barra" loading="lazy" decoding="async" /><div><b>MIEMBROS</b><span>Planes y vencimientos al día</span></div></Reveal>
+          <Reveal className="categoria tilt" delay={110} {...tiltProps()}><img src="/img/cat-entrena.webp" alt="Atleta entrenando con mancuernas" loading="lazy" decoding="async" /><div><b>ENTRENAMIENTO</b><span>Renovaciones en un clic</span></div></Reveal>
+          <Reveal className="categoria tilt" delay={220} {...tiltProps()}><img src="/img/cat-recepcion.webp" alt="Recepción de gimnasio con tablet" loading="lazy" decoding="async" /><div><b>VENTAS Y CAJA</b><span>Productos, POS e ingresos claros</span></div></Reveal>
           <Reveal className="categoria azul tilt" delay={330} {...tiltProps()}><div className="cat-azul"><b>14 DÍAS<br />GRATIS</b><span>Todo incluido, sin tarjeta</span><Link to="/registro" className="btn-pill">EMPEZAR <ArrowRight size={16} /></Link></div></Reveal>
         </div>
       </section>

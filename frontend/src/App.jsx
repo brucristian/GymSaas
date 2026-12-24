@@ -1,21 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, NavLink, Outlet, useNavigate, Link } from 'react-router-dom';
 import { api } from './api.js';
 import Login from './pages/Login.jsx';
 import Registro from './pages/Registro.jsx';
 import Recuperar from './pages/Recuperar.jsx';
 import Restablecer from './pages/Restablecer.jsx';
-import Dashboard from './pages/Dashboard.jsx';
-import Miembros from './pages/Miembros.jsx';
-import Productos from './pages/Productos.jsx';
-import Vender from './pages/Vender.jsx';
-import Caja from './pages/Caja.jsx';
-import Planes from './pages/Planes.jsx';
-import Vencimientos from './pages/Vencimientos.jsx';
-import Usuarios from './pages/Usuarios.jsx';
-import Suscripcion from './pages/Suscripcion.jsx';
+const Dashboard = lazy(() => import('./pages/Dashboard.jsx')); // carga diferida: la landing no paga el panel
+const Miembros = lazy(() => import('./pages/Miembros.jsx')); // carga diferida: la landing no paga el panel
+const Productos = lazy(() => import('./pages/Productos.jsx')); // carga diferida: la landing no paga el panel
+const Vender = lazy(() => import('./pages/Vender.jsx')); // carga diferida: la landing no paga el panel
+const Caja = lazy(() => import('./pages/Caja.jsx')); // carga diferida: la landing no paga el panel
+const Planes = lazy(() => import('./pages/Planes.jsx')); // carga diferida: la landing no paga el panel
+const Vencimientos = lazy(() => import('./pages/Vencimientos.jsx')); // carga diferida: la landing no paga el panel
+const Usuarios = lazy(() => import('./pages/Usuarios.jsx')); // carga diferida: la landing no paga el panel
+const Suscripcion = lazy(() => import('./pages/Suscripcion.jsx')); // carga diferida: la landing no paga el panel
 import Precios from './pages/Precios.jsx';
-import Auditoria from './pages/Auditoria.jsx';
+const Auditoria = lazy(() => import('./pages/Auditoria.jsx')); // carga diferida: la landing no paga el panel
 import Logo from './components/Logo.jsx';
 import { LayoutDashboard, Users, BellRing, PackageCheck, ClipboardList, ShoppingCart, Wallet, UserCog, CreditCard, ShieldCheck, TriangleAlert, LogOut } from 'lucide-react';
 
@@ -91,6 +91,7 @@ function Layout() {
 
 export default function App() {
   return (
+    <Suspense fallback={<p className="muted" style={{padding:24}}>Cargando…</p>}>
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/registro" element={<Registro />} />
@@ -111,5 +112,6 @@ export default function App() {
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </Suspense>
   );
 }
