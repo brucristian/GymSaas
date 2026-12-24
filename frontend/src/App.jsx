@@ -29,7 +29,7 @@ function BannerSuscripcion() {
   if (vencida) {
     return (
       <div className="card aviso peligro">
-        <TriangleAlert size={19} color="#e07a6b" /> La suscripción de tu gimnasio venció y el sistema está bloqueado.{' '}
+        <TriangleAlert size={19} color="#a93428" /> La suscripción de tu gimnasio venció y el sistema está bloqueado.{' '}
         <Link to="/suscripcion">Renueva aquí para seguir usándolo</Link>.
       </div>
     );
@@ -37,7 +37,7 @@ function BannerSuscripcion() {
   if (s.dias_restantes != null && s.dias_restantes <= 14) {
     return (
       <div className="card aviso alerta">
-        <TriangleAlert size={19} color="#e8c47c" />
+        <TriangleAlert size={19} color="#9a742f" />
         {s.estado_suscripcion === 'prueba'
           ? `Estás en prueba gratis: te quedan ${s.dias_restantes} días.`
           : `Tu suscripción vence en ${s.dias_restantes} días.`}{' '}
