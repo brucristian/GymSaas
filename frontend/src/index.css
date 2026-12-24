@@ -505,3 +505,8 @@ th,td{border-bottom-color:rgba(0,30,120,.1)}tbody tr:hover{background:#f4f7ff}
   .hero-indicadores{display:none}
   .categoria{min-height:360px}
 }
+
+/* Atleta 3D: flotación suave con sombra */
+.hero-foto{animation:heroZoom 9s ease-out both, flotar3d 6s ease-in-out 1s infinite;filter:drop-shadow(0 30px 50px rgba(0,10,60,.45))}
+@keyframes flotar3d{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.015) translateY(-12px)}}
+@media (prefers-reduced-motion: reduce){.hero-foto{animation:none}}

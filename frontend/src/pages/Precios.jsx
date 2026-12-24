@@ -67,7 +67,7 @@ export default function Precios() {
       </header>
 
       <section className="hero-sport">
-        <img className="hero-foto" src="/img/hero-atleta.webp" alt="Atleta entrenando con cuerda de batalla" />
+        <img className="hero-foto" src="/img/hero-atleta-3d.webp" alt="Atleta 3D levantando una mancuerna" />
         <div className="hero-velo" />
         <div className="hero-contenido">
           <span className="hero-kicker">Software para gimnasios · Cartagena</span>
